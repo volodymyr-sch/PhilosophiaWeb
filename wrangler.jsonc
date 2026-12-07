@@ -1,0 +1,26 @@
+{
+  "name": "philosophiaquotes-website",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-03",
+  "routes": [
+    {
+      "pattern": "philosophiaquotes.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.philosophiaquotes.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./website",
+    "binding": "ASSETS",
+    "html_handling": "none"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
