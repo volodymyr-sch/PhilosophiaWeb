@@ -4,6 +4,8 @@
 The generator deliberately publishes a small, deterministic subset of the full
 catalog.  Initial publication is balanced across the selected philosophers;
 later monthly releases draw from the same quality-ranked queue in batches of 20.
+
+The generator also builds the question pages: one file in data/questions is one page.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent.parent
 DATA = PROJECT / "data"
 SITE = PROJECT / "website"
+QUESTIONS = DATA / "questions"
 CANONICAL = "https://philosophiaquotes.com"
 APP_STORE = "https://apps.apple.com/us/app/philosophy-daily-quotes/id6746213108"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.vlsch.serenity"
@@ -234,6 +237,147 @@ AUTHOR_SCHOOL_FALLBACK = {
     "Immanuel Kant": "Rationalism",
     "David Hume": "Self-knowledge and judgment",
     "Arthur Schopenhauer": "Existentialism",
+}
+
+GUIDES = {
+    "marcus-aurelius-quotes-for-daily-life.html": "Marcus Aurelius quotes for daily life",
+    "plato-quotes-about-life.html": "Explore Plato on a life worth examining",
+    "how-to-practice-stoicism-daily.html": "How to practice Stoicism in ordinary life",
+    "daily-stoic-quotes.html": "Read daily Stoic quotes with context",
+    "daily-philosophy-quotes.html": "How to make daily philosophy quotes genuinely useful",
+    "how-to-start-learning-philosophy.html": "Where to start learning philosophy",
+    "best-philosophy-app-for-beginners.html": "Choose the best philosophy app for a beginner",
+    "iphone-philosophy-quote-widget.html": "Put a philosophy quote on your Home or Lock Screen",
+}
+
+HUB_GUIDES = {
+    ("philosophers", "marcus-aurelius"): (
+        "marcus-aurelius-quotes-for-daily-life.html",
+        "how-to-practice-stoicism-daily.html",
+        "daily-stoic-quotes.html",
+    ),
+    ("philosophers", "seneca-the-younger"): (
+        "daily-stoic-quotes.html",
+        "how-to-practice-stoicism-daily.html",
+    ),
+    ("philosophers", "epictetus"): (
+        "how-to-practice-stoicism-daily.html",
+        "daily-stoic-quotes.html",
+    ),
+    ("philosophers", "plato"): (
+        "plato-quotes-about-life.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("philosophers", "socrates"): (
+        "plato-quotes-about-life.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("philosophers", "aristotle"): (
+        "daily-philosophy-quotes.html",
+        "how-to-start-learning-philosophy.html",
+        "iphone-philosophy-quote-widget.html",
+    ),
+    ("philosophers", "friedrich-nietzsche"): (
+        "daily-philosophy-quotes.html",
+        "iphone-philosophy-quote-widget.html",
+    ),
+    ("philosophers", "confucius"): (
+        "daily-philosophy-quotes.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("philosophers", "lao-tzu"): (
+        "daily-philosophy-quotes.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("philosophers", "immanuel-kant"): (
+        "how-to-start-learning-philosophy.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("philosophers", "soren-kierkegaard"): (
+        "how-to-start-learning-philosophy.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("philosophers", "rene-descartes"): (
+        "how-to-start-learning-philosophy.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("philosophers", "david-hume"): (
+        "how-to-start-learning-philosophy.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("philosophers", "arthur-schopenhauer"): (
+        "how-to-start-learning-philosophy.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("philosophers", "baruch-spinoza"): (
+        "how-to-start-learning-philosophy.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("works", "meditations"): (
+        "marcus-aurelius-quotes-for-daily-life.html",
+        "how-to-practice-stoicism-daily.html",
+    ),
+    ("works", "letters-from-a-stoic"): (
+        "daily-stoic-quotes.html",
+        "how-to-practice-stoicism-daily.html",
+    ),
+    ("works", "enchiridion"): (
+        "how-to-practice-stoicism-daily.html",
+        "daily-stoic-quotes.html",
+    ),
+    ("works", "republic"): (
+        "plato-quotes-about-life.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("works", "nicomachean-ethics"): (
+        "daily-philosophy-quotes.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("schools", "stoicism"): (
+        "how-to-practice-stoicism-daily.html",
+        "daily-stoic-quotes.html",
+        "marcus-aurelius-quotes-for-daily-life.html",
+    ),
+    ("schools", "platonism"): (
+        "plato-quotes-about-life.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("schools", "aristotelianism"): (
+        "daily-philosophy-quotes.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("schools", "existentialism"): (
+        "daily-philosophy-quotes.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("schools", "rationalism"): (
+        "how-to-start-learning-philosophy.html",
+        "daily-philosophy-quotes.html",
+    ),
+    ("schools", "taoism"): (
+        "daily-philosophy-quotes.html",
+        "how-to-start-learning-philosophy.html",
+    ),
+    ("topics", "resilience"): (
+        "how-to-practice-stoicism-daily.html",
+        "daily-stoic-quotes.html",
+        "iphone-philosophy-quote-widget.html",
+    ),
+    ("topics", "self-knowledge"): (
+        "how-to-start-learning-philosophy.html",
+        "daily-philosophy-quotes.html",
+        "best-philosophy-app-for-beginners.html",
+    ),
+    ("topics", "virtue"): (
+        "how-to-practice-stoicism-daily.html",
+        "daily-philosophy-quotes.html",
+        "iphone-philosophy-quote-widget.html",
+    ),
+    ("topics", "happiness"): (
+        "daily-philosophy-quotes.html",
+        "best-philosophy-app-for-beginners.html",
+        "iphone-philosophy-quote-widget.html",
+    ),
 }
 
 RISKY_EDITORIAL_TERMS = (
@@ -564,6 +708,7 @@ def relative_path(section: str) -> str:
 
 def nav(current: str, location: str) -> str:
     quote_current = ' aria-current="page"' if current == "quotes" else ""
+    question_current = ' aria-current="page"' if current == "questions" else ""
     guide_current = ' aria-current="page"' if current == "guides" else ""
     faq_current = ' aria-current="page"' if current == "faq" else ""
     return f"""
@@ -573,6 +718,7 @@ def nav(current: str, location: str) -> str:
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span></span></button>
         <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
           <a href="../quotes/index.html"{quote_current}>Quotes</a>
+          <a href="../questions/index.html"{question_current}>Questions</a>
           <a href="../guides/index.html"{guide_current}>Guides</a>
           <a href="../faq.html"{faq_current}>FAQ</a>
           <span class="nav-store-actions" aria-label="Download Philosophia">
@@ -590,7 +736,7 @@ def footer(location: str) -> str:
       <div class="container footer-grid">
         <div class="footer-brand"><a class="brand" href="../index.html"><img src="../assets/images/app-icon-128.webp" width="38" height="38" alt=""><span>Philosophia</span></a><p>Daily wisdom from history’s greatest minds.</p></div>
         <div class="footer-col"><h2>Download</h2><a href="{APP_STORE}" data-location="{esc(location)}-footer-app-store" rel="noopener">App Store</a><a href="{PLAY_STORE}" data-location="{esc(location)}-footer-google-play" rel="noopener">Google Play</a></div>
-        <div class="footer-col"><h2>Explore</h2><a href="../quotes/index.html">Quote library</a><a href="../philosophers/index.html">Philosophers</a><a href="../works/index.html">Works</a><a href="../schools/index.html">Schools</a><a href="../topics/index.html">Topics</a><a href="../guides/index.html">Guides</a><a href="../faq.html">FAQ</a></div>
+        <div class="footer-col"><h2>Explore</h2><a href="../quotes/index.html">Quote library</a><a href="../philosophers/index.html">Philosophers</a><a href="../works/index.html">Works</a><a href="../schools/index.html">Schools</a><a href="../topics/index.html">Topics</a><a href="../guides/index.html">Guides</a><a href="../questions/index.html">Questions</a><a href="../faq.html">FAQ</a></div>
         <div class="footer-col"><h2>Support</h2><a href="../privacy-policy.html">Privacy policy</a><a href="mailto:philosophia.application@gmail.com">Contact</a></div>
       </div>
       <div class="container footer-bottom"><span>© <span data-current-year>2026</span> VlSch.</span><span>Read the line. Follow the source.</span></div>
@@ -909,6 +1055,7 @@ def collection_page(
     lede: str,
     cards: str,
     count_label: str,
+    modified: str = "",
 ) -> str:
     path = f"/{section}/"
     json_ld = {
@@ -925,6 +1072,8 @@ def collection_page(
             breadcrumb_json([("Home", "/"), (heading, path)]),
         ],
     }
+    if modified:
+        json_ld["@graph"][0]["dateModified"] = modified
     return (
         head(
             title=title,
@@ -936,7 +1085,7 @@ def collection_page(
         + f"""
   <body class="content-page library-page">
     <a class="skip-link" href="#library-content">Skip to {esc(heading.lower())}</a>
-    {nav("quotes", f"{section}-index")}
+    {nav("questions" if section == "questions" else "quotes", f"{section}-index")}
     <main id="library-content">
       <header class="guide-hero hub-hero"><div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), (heading, path)])}</nav>
@@ -1024,20 +1173,193 @@ def hub_page(
     )
 
 
+def inline_html(text: str) -> str:
+    """The text of a question file as HTML: **bold**, *italic*, and [link](address)."""
+    def make_link(match: re.Match[str]) -> str:
+        label, url = match.group(1), match.group(2)
+        attrs = ' rel="noopener"' if url.startswith(("http://", "https://")) else ""
+        return f'<a href="{url}"{attrs}>{label}</a>'
+
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", make_link, esc(text))
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
+
+
+def guide_links(section: str, slug: str) -> str:
+    """For a hub page: links to the guides that match this hub."""
+    files = HUB_GUIDES.get((section, slug), ())
+    if not files:
+        return ""
+    items = []
+    for filename in files:
+        if not (SITE / "guides" / filename).exists():
+            raise SystemExit(f"{section}/{slug}: the guide ../guides/{filename} does not exist.")
+        items.append(f'<li><a href="../guides/{filename}">{esc(GUIDES[filename])}</a></li>')
+    return f'<h2 id="guides">Related guides</h2><ul>{"".join(items)}</ul>'
+
+
+def read_questions() -> list[dict]:
+    """The question pages, newest first. One file in data/questions is one page.
+
+    A file starts with its settings between two "---" lines: title, description, label, published,
+    school (optional, for the picture), and one "related" line for each linked page.
+    The text of the page follows. Its last section is the app box.
+    """
+    pages = []
+    for path in sorted(QUESTIONS.glob("*.md")):
+        _, settings, body = path.read_text(encoding="utf-8").split("---\n", 2)
+        page = {"slug": path.stem, "related": [], "body": body}
+        for line in settings.splitlines():
+            key, value = (part.strip() for part in line.split(":", 1))
+            if key == "related":
+                page["related"].append(value)
+            else:
+                page[key] = value
+        page["heading"] = re.search(r"^# (.+)$", body, re.M).group(1)
+        pages.append(page)
+    return sorted(pages, key=lambda page: page["published"], reverse=True)
+
+
+def question_links(questions: list[dict], section: str, slug: str) -> str:
+    """For a hub page: links to the question pages that name this hub as related."""
+    links = "".join(
+        f'<li><a href="../questions/{page["slug"]}.html">{esc(page["heading"])}</a></li>'
+        for page in questions
+        if any(entry.startswith(f"../{section}/{slug}.html") for entry in page["related"])
+    )
+    return f'<h2 id="questions">Questions and answers</h2><ul>{links}</ul>' if links else ""
+
+
+def question_page(page: dict, questions: list[dict]) -> str:
+    slug = page["slug"]
+    path = f"/questions/{slug}.html"
+    text, _, app_box = page["body"].rpartition("\n## ")
+    app_blocks = [block.strip() for block in app_box.split("\n\n") if block.strip()]
+    if len(app_blocks) != 3 or not app_blocks[2].startswith("**Button:**"):
+        raise SystemExit(f"{slug}: the last section must be a heading, one paragraph, and the Button line.")
+
+    article, toc = [], []
+    for block in (block.strip() for block in text.split("\n\n")):
+        if not block or block.startswith("# "):
+            continue  # The title is at the top of the page.
+        if block.startswith("## "):
+            anchor = slugify(block[3:])
+            toc.append(f'<a href="#{anchor}">{esc(block[3:])}</a>')
+            article.append(f'<h2 id="{anchor}">{esc(block[3:])}</h2>')
+        elif block.startswith(">"):
+            lines = [line[1:].strip() for line in block.splitlines()]
+            quote = " ".join(line for line in lines if line and not line.startswith("— "))
+            source = "".join(line[2:].replace("*", "") for line in lines if line.startswith("— "))
+            cite = f"<cite>{esc(source)}</cite>" if source else ""
+            article.append(f'<blockquote class="pullquote">“{esc(quote)}”{cite}</blockquote>')
+        elif block.startswith("- "):
+            items = "".join(f"<li>{inline_html(line[2:])}</li>" for line in block.splitlines())
+            article.append(f"<ul>{items}</ul>")
+        elif block.startswith("**Short answer:**"):
+            article.append(f'<div class="answer-box"><p>{inline_html(block)}</p></div>')
+        else:
+            article.append(f"<p>{inline_html(block)}</p>")
+
+    by_slug = {other["slug"]: other for other in questions}
+    for _, url in re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", text):
+        if url.startswith(("http://", "https://")):
+            continue
+        if url.startswith("../"):
+            if not (SITE / url[3:]).exists():
+                raise SystemExit(f"{slug}: broken in-text link {url}")
+        elif url.removesuffix(".html") not in by_slug:
+            raise SystemExit(f"{slug}: broken in-text question link {url}")
+    cards = []
+    for entry in page["related"]:
+        target, _, label = (part.strip() for part in entry.partition("|"))
+        if target.startswith("../"):
+            if not (SITE / target[3:]).exists():
+                raise SystemExit(f"{slug}: the related page {target} does not exist.")
+            kind = target.split("/")[1].rstrip("s").title()
+        else:
+            other = by_slug.get(target.removesuffix(".html"))
+            if not other:
+                continue  # That question page is not published yet. The link comes with it.
+            kind, label = other["label"], other["heading"]
+        cards.append(
+            f'<a class="related-card" href="{esc(target)}"><small>{esc(kind)}</small><h2>{esc(label)}</h2></a>'
+        )
+    related = (
+        '<section class="related-section" aria-labelledby="related-title"><div class="container">'
+        '<p class="eyebrow">Continue exploring</p><h2 id="related-title">Related pages</h2>'
+        f'<div class="related-grid">{"".join(cards)}</div></div></section>'
+        if cards
+        else ""
+    )
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": page["heading"],
+                "description": page["description"],
+                "mainEntityOfPage": CANONICAL + path,
+                "datePublished": page["published"],
+                "dateModified": page["published"],
+                "inLanguage": "en-US",
+                "author": {"@id": f"{CANONICAL}/#organization"},
+                "publisher": {"@id": f"{CANONICAL}/#organization"},
+            },
+            breadcrumb_json([("Home", "/"), ("Questions", "/questions/"), (page["label"], path)]),
+        ],
+    }
+    crumbs = [("Home", "/index.html"), ("Questions", "/questions/index.html"), (page["label"], path)]
+    updated = date.fromisoformat(page["published"]).strftime("%B %-d, %Y")
+    return (
+        head(
+            title=page["title"],
+            description=page["description"],
+            canonical_path=path,
+            page_type="article",
+            json_ld=json_ld,
+        )
+        + f"""
+  <body class="content-page">
+    <a class="skip-link" href="#question-content">Skip to the answer</a>
+    {nav("questions", f"question-{slug}")}
+    <main id="question-content">
+      <header class="guide-hero"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html(crumbs)}</nav>
+        <p class="eyebrow">{esc(page["label"])}</p>
+        <h1>{esc(page["heading"])}</h1>
+        <div class="guide-meta"><span>Quotes with sources</span><span>Updated {updated}</span></div>
+        {school_figure(page.get("school"))}
+      </div></header>
+      <div class="container guide-layout">
+        <article class="prose">{"".join(article)}</article>
+        <aside class="guide-sidebar" aria-label="On this page"><nav class="toc"><strong>On this page</strong>{"".join(toc)}</nav></aside>
+      </div>
+      {related}
+      {store_cta(f"question-{slug}", app_blocks[0], app_blocks[1])}
+    </main>
+    {footer(f"question-{slug}")}
+  </body>
+</html>
+"""
+    )
+
+
 def generate(
     requested_date: date,
     rows: list[dict],
     philosophers: dict[str, dict],
     philosophies: dict[str, dict],
     author_school: dict[str, str],
-) -> tuple[int, int]:
+) -> tuple[int, int, int]:
     queue = rank_queue(rows)
+    questions = read_questions()
     manifest = load_or_create_manifest(queue, requested_date)
     identifiers, publication_dates = published_ids(manifest, requested_date)
     by_id = {row["id"]: row for row in rows}
     published = [by_id[identifier] for identifier in identifiers if identifier in by_id]
     slugs = quote_slug_map(rows)
-    generated_dirs = ("quotes", "philosophers", "works", "schools", "topics")
+    generated_dirs = ("quotes", "philosophers", "works", "schools", "topics", "questions")
     for directory in generated_dirs:
         destination = SITE / directory
         destination.mkdir(parents=True, exist_ok=True)
@@ -1124,7 +1446,9 @@ def generate(
                 eyebrow="Philosopher profile",
                 heading=f"{author}: quotes, life, and sources",
                 lede=sentence_excerpt(profile["biography"], 300),
-                article_html=article_html,
+                article_html=article_html
+                + guide_links("philosophers", author_slug)
+                + question_links(questions, "philosophers", author_slug),
                 quote_rows=author_quotes,
                 quote_slugs=slugs,
                 published_date="2026-07-23",
@@ -1180,7 +1504,9 @@ def generate(
                 eyebrow="Work and source hub",
                 heading=f"{work['name']} quotes",
                 lede=work["intro"],
-                article_html=article_html,
+                article_html=article_html
+                + guide_links("works", work_slug)
+                + question_links(questions, "works", work_slug),
                 quote_rows=work_quotes,
                 quote_slugs=slugs,
                 published_date="2026-07-23",
@@ -1238,7 +1564,9 @@ def generate(
                 eyebrow="School of thought",
                 heading=f"{school_name}: ideas and quotes",
                 lede=school["synopsis"],
-                article_html=article_html,
+                article_html=article_html
+                + guide_links("schools", school_slug)
+                + question_links(questions, "schools", school_slug),
                 quote_rows=school_quotes,
                 quote_slugs=slugs,
                 published_date="2026-07-23",
@@ -1292,7 +1620,9 @@ def generate(
                 eyebrow="Philosophy topic",
                 heading=f"Philosophy quotes about {topic['name'].lower()}",
                 lede=topic["description"],
-                article_html=article_html,
+                article_html=article_html
+                + guide_links("topics", topic_slug)
+                + question_links(questions, "topics", topic_slug),
                 quote_rows=topic_quotes,
                 quote_slugs=slugs,
                 published_date="2026-07-23",
@@ -1323,6 +1653,34 @@ def generate(
         encoding="utf-8",
     )
 
+    for page in questions:
+        (SITE / "questions" / f"{page['slug']}.html").write_text(question_page(page, questions), encoding="utf-8")
+    question_cards = "".join(
+        f'<a class="library-card" href="{page["slug"]}.html"><span>{esc(page["label"])}</span>'
+        f'<h2>{esc(page["heading"])}</h2><p>{esc(page["description"])}</p><small>Read the answer →</small></a>'
+        for page in questions
+    )
+    (SITE / "questions" / "index.html").write_text(
+        collection_page(
+            section="questions",
+            title="Philosophy Questions, Answered With Sourced Quotes | Philosophia",
+            description=(
+                "Short answers to common questions about philosophers and their ideas. "
+                "Each answer shows the quotes and the works they come from."
+            ),
+            eyebrow="Questions and answers",
+            heading="Philosophy questions",
+            lede=(
+                "What did a philosopher say about a topic? Did a philosopher say a famous line? "
+                "Each page gives a short answer first, then the quotes with their sources."
+            ),
+            cards=question_cards,
+            count_label="Short answers",
+            modified=questions[0]["published"] if questions else "",
+        ),
+        encoding="utf-8",
+    )
+
     release_summary = {
         "generatedAt": requested_date.isoformat(),
         "publishedQuoteCount": len(published),
@@ -1337,18 +1695,22 @@ def generate(
         json.dumps(release_summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    return len(published), release_summary["hubCount"]
+    return len(published), release_summary["hubCount"], len(questions)
 
 
 def write_sitemap(today: date) -> int:
     canonical_pattern = re.compile(r'<link rel="canonical" href="([^"]+)"')
+    modified_pattern = re.compile(r'"dateModified":"(\d{4}-\d{2}-\d{2})"')
     urls = []
     for page in sorted(SITE.rglob("*.html")):
-        match = canonical_pattern.search(page.read_text(encoding="utf-8"))
+        text = page.read_text(encoding="utf-8")
+        match = canonical_pattern.search(text)
         if match:
-            urls.append(match.group(1))
+            # A page that changed after the release date gives its own date.
+            modified = modified_pattern.search(text)
+            urls.append((match.group(1), max(today.isoformat(), modified.group(1) if modified else "")))
     entries = "\n".join(
-        f"  <url><loc>{esc(url)}</loc><lastmod>{today.isoformat()}</lastmod></url>" for url in urls
+        f"  <url><loc>{esc(url)}</loc><lastmod>{lastmod}</lastmod></url>" for url, lastmod in urls
     )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1375,13 +1737,13 @@ def main() -> int:
     args = parse_args()
     requested_date = date.fromisoformat(args.publish_due)
     rows, philosophers, philosophies, author_school = read_data()
-    quote_count, hub_count = generate(
+    quote_count, hub_count, question_count = generate(
         requested_date, rows, philosophers, philosophies, author_school
     )
     sitemap_count = write_sitemap(requested_date)
     print(
-        f"Generated {quote_count} quote pages, {hub_count} editorial hubs, "
-        f"5 collection indexes, and a {sitemap_count}-URL sitemap."
+        f"Generated {quote_count} quote pages, {hub_count} editorial hubs, {question_count} question pages, "
+        f"6 collection indexes, and a {sitemap_count}-URL sitemap."
     )
     return 0
 
