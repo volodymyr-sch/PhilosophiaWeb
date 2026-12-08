@@ -1,0 +1,274 @@
+{
+  "updated": "2026-12-08",
+  "sections": [
+    {
+      "id": "meaning-and-life",
+      "title": "Meaning, happiness, and the good life",
+      "intro": "These questions ask what makes life valuable, how to meet suffering, and how to spend limited time.",
+      "image": "stoicism.webp",
+      "imageAlt": "Stoicism: an illustration from the Philosophia app",
+      "items": [
+        {
+          "question": "What makes a life worth living?",
+          "prompt": "Socrates argued that honest self-questioning matters more than comfort or reputation.",
+          "quote": "The unexamined life is not worth living",
+          "author": "Socrates",
+          "source": "Plato's Apology, 38a",
+          "auditRef": "Quotes/EN/Socrates.txt:1"
+        },
+        {
+          "question": "Does life have built-in meaning, or do we create our own?",
+          "prompt": "Nietzsche placed purpose inside the individual rather than in a fixed rule from outside.",
+          "quote": "He who has a why to live can bear almost any how",
+          "author": "Friedrich Nietzsche",
+          "source": "Twilight of the Idols, Maxims and Arrows, § 12",
+          "auditRef": "Quotes/EN/Friedrich_Nietzsche.txt:1"
+        },
+        {
+          "question": "Is happiness the main goal of human life?",
+          "prompt": "Epicurus taught that calm pleasure and the absence of pain form the core of a good life.",
+          "quote": "Pleasure is the beginning and end of living happily",
+          "author": "Epicurus",
+          "source": "Letter to Menoeceus",
+          "auditRef": "Quotes/EN/Epicurus.txt:6"
+        },
+        {
+          "question": "Why do we suffer even when nothing threatens us right now?",
+          "prompt": "Seneca noticed that fear of future events hurts more than most real events.",
+          "quote": "We suffer more often in imagination than in reality",
+          "author": "Seneca the Younger",
+          "source": "Letters from a Stoic, Letter 13",
+          "auditRef": "Quotes/EN/Seneca_the_Younger.txt:2"
+        },
+        {
+          "question": "How should we think about death while we are alive?",
+          "prompt": "Spinoza argued that wisdom focuses on living well rather than fearing the end.",
+          "quote": "The free man thinks of nothing less than of death, and his wisdom is a meditation not on death but on life",
+          "author": "Baruch Spinoza",
+          "source": "Ethics, Part IV, Proposition LXVII",
+          "auditRef": "Quotes/EN/Baruch_Spinoza.txt:14"
+        },
+        {
+          "question": "Is life too short, or do we waste the time we have?",
+          "prompt": "Seneca challenged the habit of postponing real living until later.",
+          "quote": "It is not that we have a short time to live, but that we waste a lot of it",
+          "author": "Seneca the Younger",
+          "source": "On the Shortness of Life, Chapter 1",
+          "auditRef": "Quotes/EN/Seneca_the_Younger.txt:9"
+        }
+      ]
+    },
+    {
+      "id": "morality-and-ethics",
+      "title": "Morality, ethics, and right action",
+      "intro": "Ethics asks how we separate right from wrong and what we owe to other people.",
+      "image": "aristotelianism.webp",
+      "imageAlt": "Aristotelianism: an illustration from the Philosophia app",
+      "items": [
+        {
+          "question": "Should we judge an action by its rule or by its result?",
+          "prompt": "Kant tested every choice by asking whether everyone could safely follow the same rule.",
+          "quote": "Act only according to that maxim by which you can at the same time will that it should become a universal law",
+          "author": "Immanuel Kant",
+          "source": "Groundwork of the Metaphysics of Morals",
+          "auditRef": "Quotes/EN/Immanuel_Kant.txt:1"
+        },
+        {
+          "question": "Is the best moral choice the one that creates the most happiness?",
+          "prompt": "John Stuart Mill measured right action by its effect on total human happiness.",
+          "quote": "The multiplication of happiness is, according to the utilitarian ethics, the object of virtue",
+          "author": "John Stuart Mill",
+          "source": "Utilitarianism, Chapter 2",
+          "auditRef": "Quotes/EN/John_Stuart_Mill.txt:80"
+        },
+        {
+          "question": "Is it ever right to use a person only as a tool?",
+          "prompt": "Kant held that every human being has dignity that no goal may override.",
+          "quote": "Act in such a way that you treat humanity, whether in your own person or in the person of another, always at the same time as an end and never simply as a means",
+          "author": "Immanuel Kant",
+          "source": "Groundwork of the Metaphysics of Morals",
+          "auditRef": "Quotes/EN/Immanuel_Kant.txt:7"
+        },
+        {
+          "question": "Does wrongdoing harm the person who commits it?",
+          "prompt": "Marcus Aurelius wrote that an unjust act damages your own character first.",
+          "quote": "Whoever does wrong, wrongs himself",
+          "author": "Marcus Aurelius",
+          "source": "Meditations, Book 9.4",
+          "auditRef": "Quotes/EN/Marcus_Aurelius.txt:25"
+        },
+        {
+          "question": "Can a person stay moral inside an unjust society?",
+          "prompt": "Confucius warned against chasing status when the rules around you are corrupt.",
+          "quote": "To be wealthy and honored in an unjust society is a disgrace",
+          "author": "Confucius",
+          "source": "Analects 8:13",
+          "auditRef": "Quotes/EN/Confucius.txt:89"
+        },
+        {
+          "question": "Should we debate what makes a good person, or show it in action?",
+          "prompt": "Marcus Aurelius reminded himself to stop arguing about virtue and practice it.",
+          "quote": "Waste no more time arguing about what a good man should be. Be one",
+          "author": "Marcus Aurelius",
+          "source": "Meditations, Book 10.16",
+          "auditRef": "Quotes/EN/Marcus_Aurelius.txt:1"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-and-truth",
+      "title": "Knowledge, truth, and doubt",
+      "intro": "Epistemology examines what we can know, how we test beliefs, and where certainty ends.",
+      "image": "rationalism.webp",
+      "imageAlt": "Rationalism: an illustration from the Philosophia app",
+      "items": [
+        {
+          "question": "Is there anything we can know with complete certainty?",
+          "prompt": "Descartes doubted everything until he reached the single act of thinking itself.",
+          "quote": "I think, therefore I am",
+          "author": "René Descartes",
+          "source": "Discourse on the Method, Part 4",
+          "auditRef": "Quotes/EN/Rene_Descartes.txt:1"
+        },
+        {
+          "question": "Can we trust our senses to show reality as it is?",
+          "prompt": "Descartes warned that senses that fool us once cannot guarantee absolute truth.",
+          "quote": "The senses deceive from time to time, and it is prudent never to trust wholly those who have deceived us even once",
+          "author": "René Descartes",
+          "source": "Meditations on First Philosophy, Meditation 1",
+          "auditRef": "Quotes/EN/Rene_Descartes.txt:16"
+        },
+        {
+          "question": "Does all knowledge start with experience, or with pure reason?",
+          "prompt": "Locke argued that every idea in the mind enters through lived experience.",
+          "quote": "The mind is furnished with ideas by experience alone",
+          "author": "John Locke",
+          "source": "An Essay Concerning Human Understanding, Book 2, Chapter 1",
+          "auditRef": "Quotes/EN/John_Locke.txt:5"
+        },
+        {
+          "question": "How much proof should we demand before we believe a claim?",
+          "prompt": "Hume advised matching the strength of every belief to the strength of its evidence.",
+          "quote": "A wise man proportions his belief to the evidence",
+          "author": "David Hume",
+          "source": "An Enquiry Concerning Human Understanding, Section 10",
+          "auditRef": "Quotes/EN/David_Hume.txt:5"
+        },
+        {
+          "question": "What separates real knowledge from opinion?",
+          "prompt": "Plato placed opinion halfway between ignorance and reasoned understanding.",
+          "quote": "Opinion is the medium between knowledge and ignorance",
+          "author": "Plato",
+          "source": "Republic, Book 5",
+          "auditRef": "Quotes/EN/Plato.txt:8"
+        }
+      ]
+    },
+    {
+      "id": "free-will-and-self",
+      "title": "Free will, mind, and the self",
+      "intro": "These questions probe whether we truly choose our actions and what makes you the same person over time.",
+      "image": "existentialism.webp",
+      "imageAlt": "Existentialism: an illustration from the Philosophia app",
+      "items": [
+        {
+          "question": "Do we have free will, or does every event follow necessity?",
+          "prompt": "Spinoza saw nature as a single chain of causes with no exceptions.",
+          "quote": "Everything in nature proceeds from a sort of necessity, and with the utmost perfection",
+          "author": "Baruch Spinoza",
+          "source": "Ethics, Part I, Appendix",
+          "auditRef": "Quotes/EN/Baruch_Spinoza.txt:15"
+        },
+        {
+          "question": "What does true personal freedom look like?",
+          "prompt": "Epictetus defined freedom as mastery over your own desires and reactions.",
+          "quote": "No man is free who is not master of himself",
+          "author": "Epictetus",
+          "source": "Fragments, No. 114",
+          "auditRef": "Quotes/EN/Epictetus.txt:3"
+        },
+        {
+          "question": "Does reason direct our choices, or do feelings lead reason?",
+          "prompt": "Hume reversed tradition by claiming that passion sets our goals and reason serves them.",
+          "quote": "Reason is, and ought only to be the slave of the passions",
+          "author": "David Hume",
+          "source": "A Treatise of Human Nature, Book 2, Part 3, Section 3",
+          "auditRef": "Quotes/EN/David_Hume.txt:3"
+        },
+        {
+          "question": "Why does open freedom often trigger anxiety?",
+          "prompt": "Kierkegaard described anxiety as the feeling of standing before unlimited choices.",
+          "quote": "Anxiety is the dizziness of freedom",
+          "author": "Søren Kierkegaard",
+          "source": "The Concept of Anxiety",
+          "auditRef": "Quotes/EN/Søren_Kierkegaard.txt:1"
+        },
+        {
+          "question": "How can you prove that waking life is not a dream?",
+          "prompt": "Zhuangzi used a dream of a butterfly to question the boundary between sleep and waking.",
+          "quote": "Once upon a time, I dreamt I was a butterfly, fluttering hither and thither. I was conscious only of my happiness as a butterfly, unaware that I was myself. Soon I awakened, and there I was, veritably myself again. Now I do not know whether I was then a man dreaming I was a butterfly, or whether I am now a butterfly, dreaming I am a man",
+          "author": "Zhuangzi",
+          "source": "Zhuangzi, Chapter 2",
+          "auditRef": "Quotes/EN/Zhuangzi.txt:3"
+        },
+        {
+          "question": "Are you still the same person if every part of you changes?",
+          "prompt": "Heraclitus compared identity to a river whose water never stays the same.",
+          "quote": "You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you",
+          "author": "Heraclitus",
+          "source": "Fragments, No. 41",
+          "auditRef": "Quotes/EN/Heraclitus.txt:1"
+        }
+      ]
+    },
+    {
+      "id": "reality-and-society",
+      "title": "Reality, time, and society",
+      "intro": "Philosophy also asks why the world exists, how time moves, and what makes a society fair.",
+      "image": "platonism.webp",
+      "imageAlt": "Platonism: an illustration from the Philosophia app",
+      "items": [
+        {
+          "question": "Why does anything exist at all, and why do we stop noticing it?",
+          "prompt": "Schopenhauer noted that deeper attention makes ordinary existence feel more mysterious.",
+          "quote": "The more unintelligent a man is, the less mysterious existence seems to him",
+          "author": "Arthur Schopenhauer",
+          "source": "The World as Will and Representation",
+          "auditRef": "Quotes/EN/Arthur_Schopenhauer.txt:6"
+        },
+        {
+          "question": "What is time, and why does every moment slip away?",
+          "prompt": "Marcus Aurelius pictured time as a fast stream carrying events past our sight.",
+          "quote": "Time is like a river made up of the events which happen, and a violent stream; for as soon as a thing has been seen, it is carried away",
+          "author": "Marcus Aurelius",
+          "source": "Meditations, Book 4.43",
+          "auditRef": "Quotes/EN/Marcus_Aurelius.txt:16"
+        },
+        {
+          "question": "When is society justified in limiting personal freedom?",
+          "prompt": "John Stuart Mill argued that preventing harm to others is the only valid limit on liberty.",
+          "quote": "The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others",
+          "author": "John Stuart Mill",
+          "source": "On Liberty, Chapter 1",
+          "auditRef": "Quotes/EN/John_Stuart_Mill.txt:10"
+        },
+        {
+          "question": "Why should we allow opinions that we think are false?",
+          "prompt": "Mill warned that silencing debate harms everyone, even when the majority feels certain.",
+          "quote": "The peculiar evil of silencing the expression of an opinion is, that it is robbing the human race",
+          "author": "John Stuart Mill",
+          "source": "On Liberty, Chapter 2",
+          "auditRef": "Quotes/EN/John_Stuart_Mill.txt:8"
+        },
+        {
+          "question": "Do humans need law and community to live well?",
+          "prompt": "Aristotle argued that human life reaches its purpose inside a shared community.",
+          "quote": "Man is by nature a political animal",
+          "author": "Aristotle",
+          "source": "Politics, 1253a",
+          "auditRef": "Quotes/EN/Aristotle.txt:10"
+        }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,8 @@ QUESTIONS = DATA / "questions"
 CANONICAL = "https://philosophiaquotes.com"
 APP_STORE = "https://apps.apple.com/us/app/philosophy-daily-quotes/id6746213108"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.vlsch.serenity"
-CSS_VERSION = "20261111-4"
+CSS_VERSION = "20261208-2"
+HUB_MODIFIED = "2026-12-08"
 
 INITIAL_AUTHORS = (
     "Marcus Aurelius",
@@ -737,7 +738,7 @@ def footer(location: str) -> str:
         <div class="footer-brand"><a class="brand" href="../index.html"><img src="../assets/images/app-icon-128.webp" width="38" height="38" alt=""><span>Philosophia</span></a><p>Daily wisdom from history’s greatest minds.</p></div>
         <div class="footer-col"><h2>Download</h2><a href="{APP_STORE}" data-location="{esc(location)}-footer-app-store" rel="noopener">App Store</a><a href="{PLAY_STORE}" data-location="{esc(location)}-footer-google-play" rel="noopener">Google Play</a></div>
         <div class="footer-col"><h2>Explore</h2><a href="../quotes/index.html">Quote library</a><a href="../philosophers/index.html">Philosophers</a><a href="../works/index.html">Works</a><a href="../schools/index.html">Schools</a><a href="../topics/index.html">Topics</a><a href="../guides/index.html">Guides</a><a href="../questions/index.html">Questions</a><a href="../faq.html">FAQ</a></div>
-        <div class="footer-col"><h2>Support</h2><a href="../privacy-policy.html">Privacy policy</a><a href="mailto:philosophia.application@gmail.com">Contact</a></div>
+        <div class="footer-col"><h2>Support</h2><a href="../support.html">App support</a><a href="../privacy-policy.html">Privacy policy</a><a href="../app-privacy.html">App privacy policy</a><a href="mailto:philosophia.application@gmail.com">Contact</a></div>
       </div>
       <div class="container footer-bottom"><span>© <span data-current-year>2026</span> VlSch.</span><span>Read the line. Follow the source.</span></div>
     </footer>"""
@@ -777,6 +778,7 @@ def head(
     <meta name="description" content="{esc(description)}">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#050505">
+    <meta name="apple-itunes-app" content="app-id=6746213108">
     <link rel="canonical" href="{esc(canonical)}">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -859,12 +861,22 @@ def school_figure(school: str | None) -> str:
     )
 
 
-def quote_card(row: dict, slugs: dict[str, str], prefix: str = "../quotes/") -> str:
-    return f"""
-        <a class="quote-card" href="{prefix}{esc(slugs[row['id']])}.html">
-          <blockquote>“{esc(row['text'])}”</blockquote>
-          <div class="card-meta">{portrait(row['author'])}<div><span>{esc(row['author'])}</span><small>{esc(row['source'])}</small></div></div>
+def quote_card(row: dict, link_to_author: bool = True) -> str:
+    inner = (
+        f'<blockquote>“{esc(row["text"])}”</blockquote>\n'
+        f'          <div class="card-meta">{portrait(row["author"])}<div><span>{esc(row["author"])}</span>'
+        f'<small>{esc(row["source"])}</small></div></div>'
+    )
+    if link_to_author:
+        author_slug = slugify(row["author"])
+        return f"""
+        <a class="quote-card" href="../philosophers/{author_slug}.html">
+          {inner}
         </a>"""
+    return f"""
+        <article class="quote-card quote-card-static">
+          {inner}
+        </article>"""
 
 
 def quote_page(
@@ -934,7 +946,7 @@ def quote_page(
         if work_slug
         else f'<span class="detail-chip">{esc(row["source"])}</span>'
     )
-    related_html = "".join(quote_card(candidate, slugs) for candidate in related)
+    related_html = "".join(quote_card(candidate) for candidate in related)
     steps_html = "".join(f"<li>{esc(step)}</li>" for step in topic["steps"])
 
     json_ld = {
@@ -1115,13 +1127,15 @@ def hub_page(
     lede: str,
     article_html: str,
     quote_rows: list[dict],
-    quote_slugs: dict[str, str],
     published_date: str,
+    modified_date: str = "",
     portrait_html: str = "",
     figure_html: str = "",
 ) -> str:
     path = f"/{section}/{slug}.html"
-    cards = "".join(quote_card(row, quote_slugs) for row in quote_rows[:12])
+    cards = "".join(
+        quote_card(row, link_to_author=(section != "philosophers")) for row in quote_rows[:12]
+    )
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1131,7 +1145,7 @@ def hub_page(
                 "description": description,
                 "url": CANONICAL + path,
                 "datePublished": published_date,
-                "dateModified": published_date,
+                "dateModified": modified_date or published_date,
                 "inLanguage": "en-US",
                 "isPartOf": {"@id": f"{CANONICAL}/#website"},
             },
@@ -1345,6 +1359,114 @@ def question_page(page: dict, questions: list[dict]) -> str:
     )
 
 
+def questions_hub_page(questions: list[dict]) -> str:
+    data = json.loads((DATA / "philosophical-questions.json").read_text(encoding="utf-8"))
+    sections = data["sections"]
+    live_authors = set(INITIAL_AUTHORS)
+    modified = max(
+        [data.get("updated", HUB_MODIFIED)] + [q["published"] for q in questions]
+    )
+    path = "/questions/"
+    title = "28 Philosophical Questions to Think About, With Quotes | Philosophia"
+    description = (
+        "28 classic philosophical questions on meaning, ethics, knowledge, free will, and society. "
+        "Each question pairs with an audited quote and its exact source work."
+    )
+    toc_links = []
+    prose_parts = [
+        '<div class="answer-box"><p><strong>Short answer:</strong> Philosophical questions examine meaning, morality, truth, free will, and society—topics that facts alone cannot settle. Below are 28 classic questions grouped by branch, each paired with one audited quote and its exact work, followed by 9 sourced quote answers.</p></div>'
+    ]
+    num = 0
+    for sec_idx, sec in enumerate(sections):
+        toc_links.append(f'<a href="#{esc(sec["id"])}">{esc(sec["title"])}</a>')
+        prose_parts.append(f'<h2 id="{esc(sec["id"])}">{esc(sec["title"])}</h2>')
+        prose_parts.append(f'<p>{esc(sec["intro"])}</p>')
+        if sec.get("image"):
+            prose_parts.append(
+                f'<figure class="branch-figure"><img src="../assets/images/schools/{esc(sec["image"])}" '
+                f'width="1000" height="400" alt="{esc(sec.get("imageAlt", sec["title"]))}" '
+                f'loading="lazy" decoding="async"></figure>'
+            )
+        for item in sec["items"]:
+            num += 1
+            author = item["author"]
+            if author in live_authors:
+                author_html = f'<a href="../philosophers/{slugify(author)}.html">{esc(author)}</a>'
+            else:
+                author_html = esc(author)
+            prose_parts.append(f'<h3>{num}. {esc(item["question"])}</h3>')
+            prose_parts.append(f'<p>{esc(item["prompt"])}</p>')
+            prose_parts.append(
+                f'<blockquote class="pullquote">“{esc(item["quote"])}”'
+                f'<cite>{author_html}, {esc(item["source"])}</cite></blockquote>'
+            )
+        if sec_idx == 2:
+            prose_parts.append(
+                '<div class="guide-callout"><p>New to these traditions? Follow our '
+                '<a href="../guides/how-to-start-learning-philosophy.html">beginner philosophy guide</a>, '
+                'browse the <a href="../schools/index.html">schools of philosophy</a>, or read one '
+                'sourced quote each morning in Philosophia.</p></div>'
+            )
+
+    toc_links.append('<a href="#sourced-answers">9 sourced quote answers</a>')
+    question_cards = "".join(
+        f'<a class="library-card" href="{page["slug"]}.html"><span>{esc(page["label"])}</span>'
+        f'<h2>{esc(page["heading"])}</h2><p>{esc(page["description"])}</p><small>Read the answer →</small></a>'
+        for page in questions
+    )
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "name": title,
+                "description": description,
+                "url": CANONICAL + path,
+                "dateModified": modified,
+                "inLanguage": "en-US",
+                "isPartOf": {"@id": f"{CANONICAL}/#website"},
+            },
+            breadcrumb_json([("Home", "/"), ("Philosophical questions", path)]),
+        ],
+    }
+    return (
+        head(
+            title=title,
+            description=description,
+            canonical_path=path,
+            page_type="website",
+            json_ld=json_ld,
+        )
+        + f"""
+  <body class="content-page">
+    <a class="skip-link" href="#questions-content">Skip to philosophical questions</a>
+    {nav("questions", "questions-index")}
+    <main id="questions-content">
+      <header class="guide-hero hub-hero"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), ("Questions", path)])}</nav>
+        <p class="eyebrow">Philosophical questions</p>
+        <h1>{num} philosophical questions to think about</h1>
+        <p class="lede">Big questions on meaning, ethics, truth, free will, and society—each paired with one audited quote and the exact work it comes from.</p>
+        <div class="guide-meta"><span>{num} open questions</span><span>{len(questions)} sourced answers</span><span>Audited quotes</span></div>
+      </div></header>
+      <div class="container guide-layout">
+        <article class="prose">{"".join(prose_parts)}</article>
+        <aside class="guide-sidebar" aria-label="On this page"><nav class="toc"><strong>On this page</strong>{"".join(toc_links)}</nav></aside>
+      </div>
+      <section class="related-section" id="sourced-answers" aria-labelledby="sourced-answers-title"><div class="container">
+        <p class="eyebrow">Quote checks and topic answers</p>
+        <h2 id="sourced-answers-title">Sourced answers to specific quote questions</h2>
+        <div class="library-grid">{question_cards}</div>
+      </div></section>
+      {store_cta("questions-index", "Keep one real philosophical thought in your day.", "Get one sourced quote each morning as a notification or widget, and explore 26 schools of philosophy in Philosophia.")}
+    </main>
+    {footer("questions-index")}
+  </body>
+</html>
+"""
+    )
+
+
 def generate(
     requested_date: date,
     rows: list[dict],
@@ -1366,19 +1488,8 @@ def generate(
         for old_page in destination.glob("*.html"):
             old_page.unlink()
 
-    for row in published:
-        page = quote_page(
-            row,
-            slugs,
-            philosophers,
-            author_school,
-            published,
-            publication_dates[row["id"]],
-        )
-        (SITE / "quotes" / f"{slugs[row['id']]}.html").write_text(page, encoding="utf-8")
-
     quote_cards = "".join(
-        quote_card(row, slugs, prefix="") for row in sorted(
+        quote_card(row, link_to_author=True) for row in sorted(
             published, key=lambda candidate: (-candidate["likeCount"], candidate["author"])
         )
     )
@@ -1388,16 +1499,17 @@ def generate(
             title="Sourced Philosophy Quotes Library | Philosophia",
             description=(
                 "Browse sourced philosophy quotes by author, work, school, and topic. "
-                "Each reading page keeps its catalog attribution and Source Lens visible."
+                "Each quote keeps its author and catalog source visible."
             ),
             eyebrow="Source Lens library",
             heading="Philosophy quotes worth following to the source.",
             lede=(
-                "Begin with a memorable line, inspect its catalog attribution, reflect on "
-                "the claim, and continue into the thinker, work, school, or topic behind it."
+                "Begin with a memorable line, inspect its catalog attribution, "
+                "and continue into the thinker, work, school, or topic behind it."
             ),
             cards=quote_cards,
-            count_label=f"{len(published)} published quote pages",
+            count_label=f"{len(published)} sourced quotes",
+            modified=HUB_MODIFIED,
         ),
         encoding="utf-8",
     )
@@ -1450,8 +1562,8 @@ def generate(
                 + guide_links("philosophers", author_slug)
                 + question_links(questions, "philosophers", author_slug),
                 quote_rows=author_quotes,
-                quote_slugs=slugs,
                 published_date="2026-07-23",
+                modified_date=HUB_MODIFIED,
                 portrait_html=portrait(author, "avatar avatar-large", 112, f"Portrait of {author}", "eager"),
             ),
             encoding="utf-8",
@@ -1476,6 +1588,7 @@ def generate(
             ),
             cards="".join(author_cards),
             count_label=f"{len(INITIAL_AUTHORS)} philosopher hubs",
+            modified=HUB_MODIFIED,
         ),
         encoding="utf-8",
     )
@@ -1508,8 +1621,8 @@ def generate(
                 + guide_links("works", work_slug)
                 + question_links(questions, "works", work_slug),
                 quote_rows=work_quotes,
-                quote_slugs=slugs,
                 published_date="2026-07-23",
+                modified_date=HUB_MODIFIED,
             ),
             encoding="utf-8",
         )
@@ -1533,6 +1646,7 @@ def generate(
             ),
             cards="".join(work_cards),
             count_label=f"{len(WORKS)} work hubs",
+            modified=HUB_MODIFIED,
         ),
         encoding="utf-8",
     )
@@ -1568,8 +1682,8 @@ def generate(
                 + guide_links("schools", school_slug)
                 + question_links(questions, "schools", school_slug),
                 quote_rows=school_quotes,
-                quote_slugs=slugs,
                 published_date="2026-07-23",
+                modified_date=HUB_MODIFIED,
                 figure_html=school_figure(school_name),
             ),
             encoding="utf-8",
@@ -1594,6 +1708,7 @@ def generate(
             ),
             cards="".join(school_cards),
             count_label=f"{len(SCHOOL_NAMES)} school hubs",
+            modified=HUB_MODIFIED,
         ),
         encoding="utf-8",
     )
@@ -1624,8 +1739,8 @@ def generate(
                 + guide_links("topics", topic_slug)
                 + question_links(questions, "topics", topic_slug),
                 quote_rows=topic_quotes,
-                quote_slugs=slugs,
                 published_date="2026-07-23",
+                modified_date=HUB_MODIFIED,
             ),
             encoding="utf-8",
         )
@@ -1649,35 +1764,15 @@ def generate(
             ),
             cards="".join(topic_cards),
             count_label=f"{len(TOPICS)} topic hubs",
+            modified=HUB_MODIFIED,
         ),
         encoding="utf-8",
     )
 
     for page in questions:
         (SITE / "questions" / f"{page['slug']}.html").write_text(question_page(page, questions), encoding="utf-8")
-    question_cards = "".join(
-        f'<a class="library-card" href="{page["slug"]}.html"><span>{esc(page["label"])}</span>'
-        f'<h2>{esc(page["heading"])}</h2><p>{esc(page["description"])}</p><small>Read the answer →</small></a>'
-        for page in questions
-    )
     (SITE / "questions" / "index.html").write_text(
-        collection_page(
-            section="questions",
-            title="Philosophy Questions, Answered With Sourced Quotes | Philosophia",
-            description=(
-                "Short answers to common questions about philosophers and their ideas. "
-                "Each answer shows the quotes and the works they come from."
-            ),
-            eyebrow="Questions and answers",
-            heading="Philosophy questions",
-            lede=(
-                "What did a philosopher say about a topic? Did a philosopher say a famous line? "
-                "Each page gives a short answer first, then the quotes with their sources."
-            ),
-            cards=question_cards,
-            count_label="Short answers",
-            modified=questions[0]["published"] if questions else "",
-        ),
+        questions_hub_page(questions),
         encoding="utf-8",
     )
 
@@ -1686,7 +1781,7 @@ def generate(
         "publishedQuoteCount": len(published),
         "hubCount": len(INITIAL_AUTHORS) + len(WORKS) + len(SCHOOL_NAMES) + len(TOPICS),
         "quoteIds": [row["id"] for row in published],
-        "quotePages": [f"quotes/{slugs[row['id']]}.html" for row in published],
+        "quotePages": [],
         "manualBatchSize": manifest["monthlyBatchSize"],
         "catalogQuoteCount": len(rows),
     }
@@ -1700,7 +1795,7 @@ def generate(
 
 def write_sitemap(today: date) -> int:
     canonical_pattern = re.compile(r'<link rel="canonical" href="([^"]+)"')
-    modified_pattern = re.compile(r'"dateModified":"(\d{4}-\d{2}-\d{2})"')
+    modified_pattern = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
     urls = []
     for page in sorted(SITE.rglob("*.html")):
         text = page.read_text(encoding="utf-8")
@@ -1742,7 +1837,7 @@ def main() -> int:
     )
     sitemap_count = write_sitemap(requested_date)
     print(
-        f"Generated {quote_count} quote pages, {hub_count} editorial hubs, {question_count} question pages, "
+        f"Generated {quote_count} sourced quotes (in hubs/library), {hub_count} editorial hubs, {question_count} question pages, "
         f"6 collection indexes, and a {sitemap_count}-URL sitemap."
     )
     return 0

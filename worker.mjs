@@ -1,3 +1,21 @@
+const AUTHOR_SLUGS = [
+  'aristotle',
+  'arthur-schopenhauer',
+  'baruch-spinoza',
+  'confucius',
+  'david-hume',
+  'epictetus',
+  'friedrich-nietzsche',
+  'immanuel-kant',
+  'lao-tzu',
+  'marcus-aurelius',
+  'plato',
+  'rene-descartes',
+  'seneca-the-younger',
+  'socrates',
+  'soren-kierkegaard',
+];
+
 export default {
   async fetch(request, env) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -6,6 +24,29 @@ export default {
 
     const url = new URL(request.url);
     const { pathname } = url;
+
+    if (url.protocol === 'http:') {
+      const httpsUrl = new URL(url);
+      httpsUrl.protocol = 'https:';
+      return Response.redirect(httpsUrl.toString(), 301);
+    }
+
+    if (pathname === '/index.html' || pathname.endsWith('/index.html')) {
+      const cleanUrl = new URL(url);
+      cleanUrl.pathname = pathname.slice(0, -'index.html'.length);
+      return Response.redirect(cleanUrl.toString(), 301);
+    }
+
+    if (pathname.startsWith('/quotes/') && pathname !== '/quotes/') {
+      const slug = pathname.slice('/quotes/'.length).replace(/\.html$/, '');
+      const author = AUTHOR_SLUGS.find((a) => slug === a || slug.startsWith(`${a}-`));
+      if (author) {
+        const target = new URL(url);
+        target.pathname = `/philosophers/${author}.html`;
+        target.search = '';
+        return Response.redirect(target.toString(), 301);
+      }
+    }
 
     if (pathname.endsWith('/')) {
       const indexUrl = new URL(url);
@@ -19,12 +60,14 @@ export default {
     if (!lastSegment.includes('.')) {
       const htmlUrl = new URL(url);
       htmlUrl.pathname = `${pathname}.html`;
-      const htmlRes = await env.ASSETS.fetch(new Request(htmlUrl, request));
-      if (htmlRes.status !== 404) return htmlRes;
+      const htmlRes = await env.ASSETS.fetch(new Request(htmlUrl, { method: 'HEAD' }));
+      if (htmlRes.status !== 404) {
+        return Response.redirect(htmlUrl.toString(), 301);
+      }
 
       const dirIndexUrl = new URL(url);
       dirIndexUrl.pathname = `${pathname}/index.html`;
-      const dirRes = await env.ASSETS.fetch(new Request(dirIndexUrl, request));
+      const dirRes = await env.ASSETS.fetch(new Request(dirIndexUrl, { method: 'HEAD' }));
       if (dirRes.status !== 404) {
         const redirectUrl = new URL(url);
         redirectUrl.pathname = `${pathname}/`;

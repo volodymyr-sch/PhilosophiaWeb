@@ -1,15 +1,15 @@
 # Netlify redirects. Quote pages changed by the app quote audit (local/raw-content), 2026-11-08.
 # Each old page has two rules: with and without .html (Netlify serves both forms).
 
-# Quote pages whose wording the audit corrected: new URL.
-/quotes/baruch-spinoza-things-which-agree-in-nothing-can-neither-be-understood.html  /quotes/baruch-spinoza-things-which-have-nothing-in-common-cannot-be-understood.html  301
-/quotes/baruch-spinoza-things-which-agree-in-nothing-can-neither-be-understood  /quotes/baruch-spinoza-things-which-have-nothing-in-common-cannot-be-understood.html  301
-/quotes/david-hume-reading-and-sauntering-and-lounging-and-dosing-which-i.html  /quotes/david-hume-reading-and-sauntering-and-lounging-and-dozing-which-i.html  301
-/quotes/david-hume-reading-and-sauntering-and-lounging-and-dosing-which-i  /quotes/david-hume-reading-and-sauntering-and-lounging-and-dozing-which-i.html  301
+# Quote pages whose wording the audit corrected: redirect directly to philosopher hubs (individual quote pages removed 2026-12-08).
+/quotes/baruch-spinoza-things-which-agree-in-nothing-can-neither-be-understood.html  /philosophers/baruch-spinoza.html  301
+/quotes/baruch-spinoza-things-which-agree-in-nothing-can-neither-be-understood  /philosophers/baruch-spinoza.html  301
+/quotes/david-hume-reading-and-sauntering-and-lounging-and-dosing-which-i.html  /philosophers/david-hume.html  301
+/quotes/david-hume-reading-and-sauntering-and-lounging-and-dosing-which-i  /philosophers/david-hume.html  301
 
-# Duplicate wording of a kept line: the page of the kept line.
-/quotes/baruch-spinoza-emotion-which-is-suffering-ceases-to-be-suffering-as.html  /quotes/baruch-spinoza-an-emotion-which-is-a-passion-ceases-to-be.html  301
-/quotes/baruch-spinoza-emotion-which-is-suffering-ceases-to-be-suffering-as  /quotes/baruch-spinoza-an-emotion-which-is-a-passion-ceases-to-be.html  301
+# Duplicate wording of a kept line: redirect directly to philosopher hub.
+/quotes/baruch-spinoza-emotion-which-is-suffering-ceases-to-be-suffering-as.html  /philosophers/baruch-spinoza.html  301
+/quotes/baruch-spinoza-emotion-which-is-suffering-ceases-to-be-suffering-as  /philosophers/baruch-spinoza.html  301
 
 # Fake, misattributed, templated or duplicate lines the audit removed: the philosopher page.
 /quotes/aristotle-it-is-during-our-darkest-moments-that-we-must.html  /philosophers/aristotle.html  301
