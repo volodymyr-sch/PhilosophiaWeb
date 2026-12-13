@@ -19,6 +19,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -28,7 +29,7 @@ QUESTIONS = DATA / "questions"
 CANONICAL = "https://philosophiaquotes.com"
 APP_STORE = "https://apps.apple.com/us/app/philosophy-daily-quotes/id6746213108"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.vlsch.serenity"
-CSS_VERSION = "20261208-2"
+CSS_VERSION = "20261213-3"
 HUB_MODIFIED = "2026-12-08"
 
 INITIAL_AUTHORS = (
@@ -738,7 +739,7 @@ def footer(location: str) -> str:
         <div class="footer-brand"><a class="brand" href="../index.html"><img src="../assets/images/app-icon-128.webp" width="38" height="38" alt=""><span>Philosophia</span></a><p>Daily wisdom from history’s greatest minds.</p></div>
         <div class="footer-col"><h2>Download</h2><a href="{APP_STORE}" data-location="{esc(location)}-footer-app-store" rel="noopener">App Store</a><a href="{PLAY_STORE}" data-location="{esc(location)}-footer-google-play" rel="noopener">Google Play</a></div>
         <div class="footer-col"><h2>Explore</h2><a href="../quotes/index.html">Quote library</a><a href="../philosophers/index.html">Philosophers</a><a href="../works/index.html">Works</a><a href="../schools/index.html">Schools</a><a href="../topics/index.html">Topics</a><a href="../guides/index.html">Guides</a><a href="../questions/index.html">Questions</a><a href="../faq.html">FAQ</a></div>
-        <div class="footer-col"><h2>Support</h2><a href="../support.html">App support</a><a href="../privacy-policy.html">Privacy policy</a><a href="../app-privacy.html">App privacy policy</a><a href="mailto:philosophia.application@gmail.com">Contact</a></div>
+        <div class="footer-col"><h2>Support</h2><a href="../support.html">App support</a><a href="../careers/index.html">Careers</a><a href="../privacy-policy.html">Privacy policy</a><a href="../app-privacy.html">App privacy policy</a><a href="mailto:philosophia.application@gmail.com">Contact</a></div>
       </div>
       <div class="container footer-bottom"><span>© <span data-current-year>2026</span> VlSch.</span><span>Read the line. Follow the source.</span></div>
     </footer>"""
@@ -766,6 +767,7 @@ def head(
     canonical_path: str,
     page_type: str,
     json_ld: dict,
+    robots: str = "index,follow,max-image-preview:large",
 ) -> str:
     canonical = CANONICAL + canonical_path
     og_type = "article" if page_type == "article" else "website"
@@ -776,7 +778,7 @@ def head(
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{esc(title)}</title>
     <meta name="description" content="{esc(description)}">
-    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="robots" content="{esc(robots)}">
     <meta name="theme-color" content="#050505">
     <meta name="apple-itunes-app" content="app-id=6746213108">
     <link rel="canonical" href="{esc(canonical)}">
@@ -1467,21 +1469,350 @@ def questions_hub_page(questions: list[dict]) -> str:
     )
 
 
+def read_careers() -> dict:
+    return json.loads((DATA / "careers.json").read_text(encoding="utf-8"))
+
+
+STAR_ICON = (
+    '<svg class="vacancy-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
+    '<path fill="currentColor" d="M8 1.2l2.06 4.18 4.61.67-3.34 3.25.79 4.59L8 11.72 3.88 13.89l.79-4.59-3.34-3.25 4.61-.67L8 1.2z"/>'
+    "</svg>"
+)
+PIN_ICON = (
+    '<svg class="vacancy-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
+    '<path fill="currentColor" d="M8 1.2A4.8 4.8 0 0 0 3.2 6c0 3.55 4.17 8.15 4.35 8.34a.6.6 0 0 0 .9 0C8.63 14.15 12.8 9.55 12.8 6A4.8 4.8 0 0 0 8 1.2zm0 6.5A1.7 1.7 0 1 1 8 4.3a1.7 1.7 0 0 1 0 3.4z"/>'
+    "</svg>"
+)
+
+
+def career_mailto(email: str, role_title: str | None = None) -> str:
+    if role_title:
+        subject = f"Application: {role_title} — CV"
+        body = (
+            "Hello,\n\n"
+            f"Role: {role_title}\n"
+            "Availability & expected rate: \n"
+            "Portfolio / links: \n"
+            "Short note: \n\n"
+            "(Attach your CV before sending.)"
+        )
+    else:
+        subject = "Open Application — CV"
+        body = (
+            "Hello,\n\n"
+            "Role / specialty: \n"
+            "Availability & expected rate: \n"
+            "Portfolio / links: \n"
+            "Short note: \n\n"
+            "(Attach your CV before sending.)"
+        )
+    return f"mailto:{email}?subject={quote(subject)}&body={quote(body)}"
+
+
+def filter_checkboxes(group: str, options: list[tuple[str, int]]) -> str:
+    rows = []
+    for value, count in options:
+        rows.append(
+            f'<label class="filter-option">'
+            f'<input type="checkbox" data-career-filter="{esc(group)}" value="{esc(value)}">'
+            f'<span class="filter-box" aria-hidden="true"></span>'
+            f'<span class="filter-label">{esc(value)}</span>'
+            f'<span class="filter-count">({count})</span>'
+            f"</label>"
+        )
+    return "".join(rows)
+
+
+def vacancy_meta_html(role: dict, include_format: bool = True) -> str:
+    lines = []
+    if role.get("level"):
+        lines.append(f'<span>{STAR_ICON}{esc(role["level"])}</span>')
+    loc_text = f'{role["location"]} · {role["format"]}' if include_format else role["location"]
+    lines.append(f"<span>{PIN_ICON}{esc(loc_text)}</span>")
+    return "".join(lines)
+
+
+def careers_hub_page(careers_data: dict) -> str:
+    email = careers_data["email"]
+    updated = careers_data["updated"]
+    roles = careers_data["roles"]
+    categories = careers_data["categories"]
+    path = "/careers/"
+    title = "Careers & Open Vacancies"
+    description = (
+        "Browse remote freelance, project, and part-time vacancies across engineering, "
+        "growth, design, content, and quality assurance."
+    )
+
+    cat_options = [(c, sum(1 for r in roles if r["category"] == c)) for c in categories]
+
+    cards_html = []
+    for role in roles:
+        search_blob = " ".join(
+            [
+                role["title"],
+                role["category"],
+                role.get("level", ""),
+                role["format"],
+                role["location"],
+                " ".join(role["requirements"]),
+            ]
+        ).lower()
+        cards_html.append(
+            f'<a class="vacancy-card" href="{esc(role["slug"])}.html" '
+            f'data-career-card '
+            f'data-category="{esc(role["category"])}" '
+            f'data-search="{esc(search_blob)}">'
+            f'<div class="vacancy-top">'
+            f'<span class="vacancy-cat">{esc(role["category"])}</span>'
+            f'<h2>{esc(role["title"])}</h2>'
+            f'<p class="vacancy-salary">{esc(role["salary"])}</p>'
+            f"</div>"
+            f'<div class="vacancy-foot">'
+            f'<div class="vacancy-meta">{vacancy_meta_html(role, include_format=True)}</div>'
+            f'<span class="vacancy-badge">{esc(role["badge"])}</span>'
+            f"</div>"
+            f"</a>"
+        )
+
+    general_mailto = career_mailto(email)
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "name": title,
+                "description": description,
+                "url": CANONICAL + path,
+                "dateModified": updated,
+                "inLanguage": "en-US",
+                "isPartOf": {"@id": f"{CANONICAL}/#website"},
+            },
+            breadcrumb_json([("Home", "/"), ("Careers", path)]),
+        ],
+    }
+    return (
+        head(
+            title=title,
+            description=description,
+            canonical_path=path,
+            page_type="website",
+            json_ld=json_ld,
+            robots="noindex,follow",
+        )
+        + f"""
+  <body class="content-page careers-page">
+    <a class="skip-link" href="#careers-content">Skip to open vacancies</a>
+    {nav("", "careers-index")}
+    <main id="careers-content">
+      <header class="guide-hero careers-hero"><div class="careers-wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), ("Careers", path)])}</nav>
+        <p class="eyebrow">Careers</p>
+        <h1>Open vacancies</h1>
+        <p class="lede">Remote freelance, project, and part-time roles. Select a vacancy to view full requirements and send your CV.</p>
+      </div></header>
+
+      <section class="careers-section" aria-label="Vacancies and filters">
+        <div class="careers-wrap careers-board" data-careers-board>
+          <aside class="careers-sidebar" aria-label="Filter vacancies">
+            <details class="careers-filters-wrap" open data-careers-filters>
+              <summary class="careers-filters-toggle">Filters</summary>
+              <div class="careers-filters-body">
+                <div class="filter-search">
+                  <label class="visually-hidden" for="career-search">Search vacancies</label>
+                  <input id="career-search" type="search" placeholder="Search role or skill…" autocomplete="off" data-career-search>
+                </div>
+                <fieldset class="filter-group">
+                  <legend>Category</legend>
+                  {filter_checkboxes("category", cat_options)}
+                </fieldset>
+                <button class="filter-reset" type="button" hidden data-career-reset>Clear all filters</button>
+              </div>
+            </details>
+          </aside>
+
+          <div class="careers-main">
+            <div class="careers-toolbar">
+              <p class="careers-count" data-career-count aria-live="polite">Showing <strong>{len(roles)}</strong> of {len(roles)} vacancies</p>
+              <button class="filter-reset" type="button" hidden data-career-reset>Clear filters</button>
+            </div>
+            <div class="vacancy-grid" data-vacancy-grid>{"".join(cards_html)}</div>
+            <div class="careers-empty cta-band" hidden data-careers-empty>
+              <p class="eyebrow">No exact match</p>
+              <h2>No vacancies match these filters.</h2>
+              <p>Clear your filters to browse all {len(roles)} roles, or email your CV directly to <a class="text-link" href="{esc(general_mailto)}">{esc(email)}</a>.</p>
+              <div class="career-actions">
+                <button class="button" type="button" data-career-reset>Show all vacancies</button>
+                <a class="button button-secondary" href="{esc(general_mailto)}">Send open application</a>
+              </div>
+            </div>
+
+            <div class="cta-band careers-open-box">
+              <p class="eyebrow">Open application</p>
+              <h2>Don’t see your exact role?</h2>
+              <p>Send your CV, links to past work, and expected rate to <a class="text-link" href="{esc(general_mailto)}">{esc(email)}</a>.</p>
+              <div class="career-actions">
+                <a class="button" href="{esc(general_mailto)}">Send CV by email</a>
+                <button class="button button-secondary" type="button" data-copy-email="{esc(email)}">Copy email address</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    {footer("careers-index")}
+  </body>
+</html>
+"""
+    )
+
+
+def career_role_page(role: dict, careers_data: dict) -> str:
+    email = careers_data["email"]
+    updated = careers_data["updated"]
+    roles = careers_data["roles"]
+    offer_items = list(role.get("offer") or careers_data["defaultOffer"])
+    if role["salary"].endswith("per year"):
+        comp_line = f"Compensation: {role['salary']} (pro-rata for part-time or fixed-scope engagements)."
+    else:
+        comp_line = f"Compensation: {role['salary']}."
+    offer_items = [comp_line] + offer_items
+    slug = role["slug"]
+    path = f"/careers/{slug}.html"
+    title = f"{role['title']} | Careers"
+    level_prefix = f"{role['level']}, " if role.get("level") else ""
+    description = sentence_excerpt(
+        f"{role['title']} ({level_prefix}{role['salary']}, {role['badge']} · {role['format']}). {role['about']}",
+        176,
+    )
+    role_mailto = career_mailto(email, role["title"])
+    requirements_html = "".join(f"<li>{esc(item)}</li>" for item in role["requirements"])
+    nice_to_have_html = "".join(f"<li>{esc(item)}</li>" for item in role["niceToHave"])
+    responsibilities_html = "".join(f"<li>{esc(item)}</li>" for item in role["responsibilities"])
+    offer_html = "".join(f"<li>{esc(item)}</li>" for item in offer_items)
+    checklist_html = "".join(f"<li>{esc(item)}</li>" for item in role["applyChecklist"])
+
+    hero_chips = []
+    if role.get("level"):
+        hero_chips.append(f'<span>{STAR_ICON}{esc(role["level"])}</span>')
+    hero_chips.append(f'<span class="career-salary-chip">{esc(role["salary"])}</span>')
+    hero_chips.append(f'<span>{PIN_ICON}{esc(role["location"])} · {esc(role["format"])}</span>')
+    hero_chips.append(f'<span class="vacancy-badge">{esc(role["badge"])}</span>')
+
+    other_roles = [candidate for candidate in roles if candidate["slug"] != slug]
+    other_roles.sort(key=lambda candidate: (candidate["category"] != role["category"], candidate["title"]))
+    related_cards = "".join(
+        f'<a class="vacancy-card vacancy-card-compact" href="{esc(candidate["slug"])}.html">'
+        f'<div class="vacancy-top"><span class="vacancy-cat">{esc(candidate["category"])}</span>'
+        f'<h2>{esc(candidate["title"])}</h2>'
+        f'<p class="vacancy-salary">{esc(candidate["salary"])}</p></div>'
+        f'<div class="vacancy-foot"><div class="vacancy-meta">'
+        f'{vacancy_meta_html(candidate, include_format=False)}'
+        f'</div><span class="vacancy-badge">{esc(candidate["badge"])}</span></div></a>'
+        for candidate in other_roles[:2]
+    )
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "name": role["title"],
+                "description": description,
+                "url": CANONICAL + path,
+                "dateModified": updated,
+                "inLanguage": "en-US",
+                "isPartOf": {"@id": f"{CANONICAL}/#website"},
+            },
+            breadcrumb_json([("Home", "/"), ("Careers", "/careers/"), (role["shortTitle"], path)]),
+        ],
+    }
+    crumbs = [("Home", "/index.html"), ("Careers", "/careers/index.html"), (role["shortTitle"], path)]
+    return (
+        head(
+            title=title,
+            description=description,
+            canonical_path=path,
+            page_type="website",
+            json_ld=json_ld,
+            robots="noindex,follow",
+        )
+        + f"""
+  <body class="content-page career-detail-page">
+    <a class="skip-link" href="#career-content">Skip to vacancy details</a>
+    {nav("", f"career-{slug}")}
+    <main id="career-content">
+      <header class="guide-hero"><div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html(crumbs)}</nav>
+        <p class="eyebrow">{esc(role["category"])}</p>
+        <h1>{esc(role["title"])}</h1>
+        <div class="guide-meta career-meta-chips">{"".join(hero_chips)}</div>
+        <div class="career-actions">
+          <a class="button" href="#apply">Apply for this role</a>
+          <a class="button button-secondary" href="index.html">All open vacancies</a>
+        </div>
+      </div></header>
+      <div class="container guide-layout">
+        <article class="prose">
+          <h2 id="about">About the role</h2>
+          <p>{esc(role["about"])}</p>
+
+          <h2 id="requirements">Requirements</h2>
+          <ul>{requirements_html}</ul>
+
+          <h2 id="nice-to-have">Nice to have</h2>
+          <ul>{nice_to_have_html}</ul>
+
+          <h2 id="responsibilities">Responsibilities</h2>
+          <ul>{responsibilities_html}</ul>
+
+          <h2 id="offer">What we offer</h2>
+          <ul>{offer_html}</ul>
+
+          <h2 id="apply">How to apply</h2>
+          <p>Send your CV by email to <a href="{esc(role_mailto)}">{esc(email)}</a>. Including these details helps us review faster:</p>
+          <ul>{checklist_html}</ul>
+          <div class="cta-band career-apply-box">
+            <p class="eyebrow">Direct email</p>
+            <p>Email your CV to <strong>{esc(email)}</strong> with the role title in the subject line.</p>
+            <div class="career-actions">
+              <a class="button" href="{esc(role_mailto)}">Send CV by email</a>
+              <button class="button button-secondary" type="button" data-copy-email="{esc(email)}">Copy email address</button>
+            </div>
+          </div>
+        </article>
+        <aside class="guide-sidebar" aria-label="On this page"><nav class="toc"><strong>On this page</strong><a href="#about">About the role</a><a href="#requirements">Requirements</a><a href="#nice-to-have">Nice to have</a><a href="#responsibilities">Responsibilities</a><a href="#offer">What we offer</a><a href="#apply">How to apply</a></nav></aside>
+      </div>
+      <section class="related-section" aria-labelledby="other-roles-title"><div class="container">
+        <p class="eyebrow">More vacancies</p>
+        <h2 id="other-roles-title">Other open vacancies</h2>
+        <div class="vacancy-grid">{related_cards}</div>
+        <p class="career-back-link"><a class="text-link" href="index.html">← Browse all {len(roles)} open vacancies</a></p>
+      </div></section>
+    </main>
+    {footer(f"career-{slug}")}
+  </body>
+</html>
+"""
+    )
+
+
 def generate(
     requested_date: date,
     rows: list[dict],
     philosophers: dict[str, dict],
     philosophies: dict[str, dict],
     author_school: dict[str, str],
-) -> tuple[int, int, int]:
+) -> tuple[int, int, int, int]:
     queue = rank_queue(rows)
     questions = read_questions()
+    careers_data = read_careers()
     manifest = load_or_create_manifest(queue, requested_date)
     identifiers, publication_dates = published_ids(manifest, requested_date)
     by_id = {row["id"]: row for row in rows}
     published = [by_id[identifier] for identifier in identifiers if identifier in by_id]
     slugs = quote_slug_map(rows)
-    generated_dirs = ("quotes", "philosophers", "works", "schools", "topics", "questions")
+    generated_dirs = ("quotes", "philosophers", "works", "schools", "topics", "questions", "careers")
     for directory in generated_dirs:
         destination = SITE / directory
         destination.mkdir(parents=True, exist_ok=True)
@@ -1776,6 +2107,16 @@ def generate(
         encoding="utf-8",
     )
 
+    for role in careers_data["roles"]:
+        (SITE / "careers" / f"{role['slug']}.html").write_text(
+            career_role_page(role, careers_data),
+            encoding="utf-8",
+        )
+    (SITE / "careers" / "index.html").write_text(
+        careers_hub_page(careers_data),
+        encoding="utf-8",
+    )
+
     release_summary = {
         "generatedAt": requested_date.isoformat(),
         "publishedQuoteCount": len(published),
@@ -1790,15 +2131,18 @@ def generate(
         json.dumps(release_summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    return len(published), release_summary["hubCount"], len(questions)
+    return len(published), release_summary["hubCount"], len(questions), len(careers_data["roles"])
 
 
 def write_sitemap(today: date) -> int:
     canonical_pattern = re.compile(r'<link rel="canonical" href="([^"]+)"')
     modified_pattern = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
+    noindex_pattern = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
     urls = []
     for page in sorted(SITE.rglob("*.html")):
         text = page.read_text(encoding="utf-8")
+        if noindex_pattern.search(text):
+            continue
         match = canonical_pattern.search(text)
         if match:
             # A page that changed after the release date gives its own date.
@@ -1832,13 +2176,13 @@ def main() -> int:
     args = parse_args()
     requested_date = date.fromisoformat(args.publish_due)
     rows, philosophers, philosophies, author_school = read_data()
-    quote_count, hub_count, question_count = generate(
+    quote_count, hub_count, question_count, career_count = generate(
         requested_date, rows, philosophers, philosophies, author_school
     )
     sitemap_count = write_sitemap(requested_date)
     print(
         f"Generated {quote_count} sourced quotes (in hubs/library), {hub_count} editorial hubs, {question_count} question pages, "
-        f"6 collection indexes, and a {sitemap_count}-URL sitemap."
+        f"{career_count} career pages (+ index, noindex), 6 collection indexes, and a {sitemap_count}-URL sitemap."
     )
     return 0
 

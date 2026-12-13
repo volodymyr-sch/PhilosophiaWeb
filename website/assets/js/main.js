@@ -184,6 +184,43 @@
       return;
     }
 
+    const copyButton = event.target.closest("[data-copy-email]");
+    if (copyButton instanceof HTMLButtonElement) {
+      event.preventDefault();
+      const email = copyButton.dataset.copyEmail || "";
+      if (!email) return;
+      const original = copyButton.dataset.copyLabel || copyButton.textContent || "Copy email";
+      copyButton.dataset.copyLabel = original;
+      const showCopied = () => {
+        copyButton.textContent = `Copied: ${email}`;
+        window.clearTimeout(Number(copyButton.dataset.copyTimer || 0));
+        copyButton.dataset.copyTimer = String(
+          window.setTimeout(() => {
+            copyButton.textContent = original;
+          }, 2200),
+        );
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied).catch(() => {});
+      } else {
+        const area = document.createElement("textarea");
+        area.value = email;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.append(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showCopied();
+        } catch {
+          // Clipboard access blocked; the visible mailto link remains available.
+        }
+        area.remove();
+      }
+      return;
+    }
+
     const link = event.target.closest("a[data-location]");
     if (!(link instanceof HTMLAnchorElement)) return;
     const hostname = new URL(link.href).hostname;
@@ -339,6 +376,64 @@
   document.querySelectorAll("[data-current-year]").forEach((node) => {
     node.textContent = String(new Date().getFullYear());
   });
+
+  // ---- Careers sidebar filter and search ----
+  const careersBoard = document.querySelector("[data-careers-board]");
+  if (careersBoard) {
+    const cards = [...careersBoard.querySelectorAll("[data-career-card]")];
+    const inputs = [...careersBoard.querySelectorAll("[data-career-filter]")];
+    const searchInput = careersBoard.querySelector("[data-career-search]");
+    const countNode = careersBoard.querySelector("[data-career-count]");
+    const emptyNode = careersBoard.querySelector("[data-careers-empty]");
+    const resetButtons = [...careersBoard.querySelectorAll("[data-career-reset]")];
+    const filtersWrap = careersBoard.querySelector("[data-careers-filters]");
+
+    if (filtersWrap instanceof HTMLDetailsElement && window.matchMedia("(max-width: 960px)").matches) {
+      filtersWrap.open = false;
+    }
+
+    const applyCareerFilters = () => {
+      const selectedCategories = inputs
+        .filter((input) => input instanceof HTMLInputElement && input.checked)
+        .map((input) => input.value);
+      const query = searchInput instanceof HTMLInputElement ? searchInput.value.trim().toLowerCase() : "";
+      const hasActive = selectedCategories.length > 0 || query.length > 0;
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const category = card.dataset.category || "";
+        const haystack = card.dataset.search || "";
+        const matchCategory = selectedCategories.length === 0 || selectedCategories.includes(category);
+        const matchQuery = !query || haystack.includes(query);
+        const match = matchCategory && matchQuery;
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      if (countNode) {
+        countNode.innerHTML = `Showing <strong>${visible}</strong> of ${cards.length} vacancies`;
+      }
+      if (emptyNode) {
+        emptyNode.hidden = visible > 0;
+      }
+      resetButtons.forEach((btn) => {
+        btn.hidden = !hasActive;
+      });
+    };
+
+    inputs.forEach((input) => input.addEventListener("change", applyCareerFilters));
+    searchInput?.addEventListener("input", applyCareerFilters);
+    resetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        inputs.forEach((input) => {
+          if (input instanceof HTMLInputElement) input.checked = false;
+        });
+        if (searchInput instanceof HTMLInputElement) searchInput.value = "";
+        applyCareerFilters();
+      });
+    });
+    applyCareerFilters();
+  }
 
   // ---- Smooth scroll (Lenis) ----
   // It loads after the page is usable, from the same folder as this file.

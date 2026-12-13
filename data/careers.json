@@ -1,0 +1,1057 @@
+{
+  "email": "sakanagare.team@gmail.com",
+  "updated": "2026-12-13",
+  "categories": [
+    "Growth & Marketing",
+    "Content & Creative",
+    "Design",
+    "Mobile Engineering",
+    "Web & Back-End",
+    "Quality Assurance"
+  ],
+  "defaultOffer": [
+    "100% remote, asynchronous work from anywhere in the world.",
+    "Flexible engagement format (part-time, freelance, or fixed-scope contract).",
+    "Direct collaboration with the product and engineering team—fast decisions and zero bureaucracy.",
+    "Clear written briefs, realistic timelines, and prompt payment on agreed milestones."
+  ],
+  "roles": [
+    {
+      "slug": "ugc-creator",
+      "category": "Content & Creative",
+      "title": "UGC Creator (Short-Form Video)",
+      "shortTitle": "UGC Creator",
+      "level": "",
+      "format": "Per-video or freelance",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a UGC Creator to produce authentic short-form vertical videos for consumer mobile apps on iOS and Android. You will work directly from concise creative briefs to film, edit, and deliver organic and ad-ready vertical videos for TikTok, Instagram Reels, and YouTube Shorts.",
+      "requirements": [
+        "Proven portfolio of short-form vertical videos (15 to 45 seconds) created for TikTok, Instagram Reels, or YouTube Shorts.",
+        "Strong grasp of short-form retention mechanics: visual hooks in the first 2 seconds, natural pacing, clean cuts, and clear calls to action.",
+        "Ability to film crisp 1080p+ vertical footage with good lighting and clean, noise-free spoken audio.",
+        "Confident editing skills in CapCut, DaVinci Resolve, Adobe Premiere Pro, or similar video editing software.",
+        "Natural on-camera delivery (or strong voiceover + B-roll/screen-recording storytelling) in fluent English.",
+        "Experience demonstrating mobile app interfaces cleanly via screen recordings or natural phone-in-hand shots.",
+        "Reliable turnaround times and openness to structured creative iteration."
+      ],
+      "niceToHave": [
+        "Experience creating UGC specifically for subscription consumer apps (education, lifestyle, productivity, or reading).",
+        "Basic understanding of organic watch-time metrics and paid ad thumb-stop / hook-rate testing.",
+        "Ability to deliver multiple hook variations for the same core video script."
+      ],
+      "responsibilities": [
+        "Script, film, and edit 15 to 45 second vertical videos in 9:16 format from concise creative briefs.",
+        "Record clean app walkthroughs, Lock Screen / Home Screen widget demos, and native storytelling clips.",
+        "Produce 2 to 3 opening hook variations per concept to support A/B creative testing.",
+        "Deliver finished edited exports along with clean raw clips when requested.",
+        "Apply feedback quickly and keep visual quality consistent across weekly video batches."
+      ],
+      "applyChecklist": [
+        "Links to 3 to 5 short vertical UGC videos you created.",
+        "Your CV or brief creator profile.",
+        "Your rate per video (and bundle pricing for 4 to 10 videos).",
+        "Your typical turnaround time per batch."
+      ],
+      "salary": "$80 – $220 per video"
+    },
+    {
+      "slug": "localization-editor",
+      "category": "Content & Creative",
+      "title": "Localization Editor (Multi-Language)",
+      "shortTitle": "Localization Editor",
+      "level": "",
+      "format": "Freelance or project",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for native-level Localization Editors to review and refine mobile app UI strings, store metadata, and localized web pages across 21 international markets (including Spanish, German, French, Portuguese, Italian, Polish, Japanese, and Ukrainian).",
+      "requirements": [
+        "Native-level fluency in your target language and Upper-Intermediate (B2+) or higher English reading comprehension.",
+        "2+ years of experience localizing or proofreading mobile apps, websites, or published editorial content.",
+        "Strong sensitivity to tone, natural idioms, and cultural fit—avoiding literal machine-like phrasing.",
+        "Experience working directly with structured resource files (JSON, Markdown, strings/XML, or CSV glossaries).",
+        "Careful eye for UI text length limits, placeholders, punctuation rules, and formatting consistency.",
+        "Consistent attention to detail and reliable delivery on batch deadlines."
+      ],
+      "niceToHave": [
+        "Experience localizing App Store Connect and Google Play Store listings (titles, subtitles, keywords, screenshot text).",
+        "Background in humanities, literature, or educational publishing.",
+        "Familiarity with localization QA on iOS or Android test builds."
+      ],
+      "responsibilities": [
+        "Review, edit, and polish translated mobile app strings, onboarding screens, and in-app reading libraries.",
+        "Adapt App Store and Google Play descriptions, subtitles, and promotional copy for natural local search intent.",
+        "Audit localized web pages before launch to verify accuracy, links, and terminology consistency.",
+        "Maintain a short language glossary so recurring terms stay consistent across releases.",
+        "Flag UI truncation, placeholder mismatches, or cultural issues early."
+      ],
+      "applyChecklist": [
+        "Your CV and your native language (plus any other languages you work with).",
+        "1 to 2 samples of localized apps, store pages, or editorial texts.",
+        "Your expected rate per word, per hour, or per project."
+      ],
+      "salary": "$25 – $45 per hour"
+    },
+    {
+      "slug": "middle-content-writer",
+      "category": "Content & Creative",
+      "title": "Middle Content Writer & Editor",
+      "shortTitle": "Middle Content Writer",
+      "level": "Middle",
+      "format": "Freelance or project",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Content Writer & Editor to research, write, and polish structured web guides, FAQ answers, and product landing pages for consumer mobile apps and websites.",
+      "requirements": [
+        "2+ years of commercial experience writing long-form web articles, guides, or educational content in English.",
+        "Ability to write clear, plain, concise English without fluff, filler, or repetitive AI phrasing.",
+        "Strong research and fact-checking habits: every claim, attribution, and reference must be verified against primary sources.",
+        "Practical understanding of on-page SEO fundamentals: search intent, direct opening answers, clean heading hierarchy, and natural internal linking.",
+        "Comfort working in Markdown and following structured editorial briefs and style rules.",
+        "Consistent reliability in meeting weekly publishing schedules."
+      ],
+      "niceToHave": [
+        "Experience writing for consumer mobile apps, education products, or high-trust reference sites.",
+        "Familiarity with Google Search Console performance analysis and refreshing existing articles.",
+        "Comfort working with Git or static site Markdown workflows."
+      ],
+      "responsibilities": [
+        "Write clear, practical 800 to 1,800 word guides and comparison pages from verified keyword briefs.",
+        "Check every source citation, product fact, and external link carefully before submission.",
+        "Revise and upgrade live articles based on real search query data and reader feedback.",
+        "Draft clean meta titles, meta descriptions, and short app call-to-action blocks.",
+        "Format final drafts cleanly in Markdown with accurate internal links."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "2 to 3 links or PDFs of published long-form articles you wrote.",
+        "Your expected rate per article or per hour."
+      ],
+      "salary": "$32,000 – $48,000 per year"
+    },
+    {
+      "slug": "senior-content-editor",
+      "category": "Content & Creative",
+      "title": "Senior Content Editor",
+      "shortTitle": "Senior Content Editor",
+      "level": "Senior",
+      "format": "Part-time or project",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior Content Editor to own editorial quality, accuracy standards, and content strategy across high-trust educational websites and consumer app marketing pages.",
+      "requirements": [
+        "5+ years of experience as a Senior Writer, Managing Editor, or Content Strategist in digital publishing or consumer tech.",
+        "Native-level command of English prose with proven skill editing drafts for clarity, structure, and voice consistency.",
+        "Deep rigor around fact-checking, primary-source verification, and avoiding unverified claims.",
+        "Proven experience planning search-led content clusters that drive measurable organic traffic and product conversions.",
+        "Strong ability to write sharp editorial style guides, content briefs, and quality checklists for contributors.",
+        "Independent ownership in a fully remote, asynchronous environment."
+      ],
+      "niceToHave": [
+        "Experience optimizing editorial content for both Google Search and AI answer citations (GEO / AEO).",
+        "Experience building or auditing multi-language content workflows.",
+        "Track record improving conversion rates from organic editorial pages to mobile app installs."
+      ],
+      "responsibilities": [
+        "Define and enforce editorial quality, tone, and source-verification standards across all web pages.",
+        "Review and line-edit drafts from writers and automated pipelines before publication.",
+        "Audit live pages for accuracy, content freshness, cannibalization, and conversion clarity.",
+        "Prioritize high-impact editorial upgrades based on Search Console and Bing query data.",
+        "Create concise, actionable briefs for new guides, landing pages, and interactive web tools."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "3+ examples of published sites, editorial hubs, or articles you edited or led.",
+        "Your expected hourly or monthly rate."
+      ],
+      "salary": "$50,000 – $72,000 per year"
+    },
+    {
+      "slug": "junior-seo-outreach-specialist",
+      "category": "Growth & Marketing",
+      "title": "Junior SEO & Outreach Specialist",
+      "shortTitle": "Junior SEO & Outreach",
+      "level": "Junior",
+      "format": "Part-time or freelance",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Junior SEO & Outreach Specialist to support off-site visibility, directory listings, prospect research, and weekly search monitoring for lean content-driven websites.",
+      "requirements": [
+        "6+ months of hands-on experience (commercial, freelance, or personal projects) in SEO, link outreach, or digital marketing.",
+        "Familiarity with Google Search Console and Bing Webmaster Tools for checking indexing and query trends.",
+        "Strong internet research skills to find relevant app directories, editorial roundups, and niche communities.",
+        "Organized spreadsheet habits (Google Sheets or Excel) for logging prospects, outreach status, and live links.",
+        "Clear, polite written English (Upper-Intermediate B2+) for personalized outreach emails.",
+        "Strict commitment to white-hat practices—zero link farms, automated spam, or paid link schemes."
+      ],
+      "niceToHave": [
+        "Basic understanding of HTML metadata (title, meta description, canonical, robots, sitemap.xml).",
+        "Familiarity with testing brand visibility in ChatGPT, Perplexity, Claude, and Gemini.",
+        "Experience submitting mobile apps to indie directories and review sites."
+      ],
+      "responsibilities": [
+        "Submit accurate, consistent brand and app profiles to curated software and mobile app directories.",
+        "Research high-ranking editorial roundups, blogs, and resource pages suitable for outreach.",
+        "Draft personalized outreach emails for team review and log follow-ups cleanly.",
+        "Run weekly checks of live backlinks, indexing status, and AI assistant mentions in shared logs.",
+        "Assist with basic on-page checks such as broken links, meta descriptions, and internal links."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "A short note on any SEO, directory, or outreach work you have done.",
+        "Your expected hourly or monthly rate and weekly availability."
+      ],
+      "salary": "$24,000 – $36,000 per year"
+    },
+    {
+      "slug": "middle-seo-outreach-specialist",
+      "category": "Growth & Marketing",
+      "title": "Middle SEO & Outreach Specialist",
+      "shortTitle": "Middle SEO & Outreach",
+      "level": "Middle",
+      "format": "Part-time or freelance",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle SEO & Outreach Specialist to independently run white-hat link acquisition, on-page search optimization, and AI search citation tracking for consumer app websites.",
+      "requirements": [
+        "2+ years of proven commercial experience in SEO and white-hat link building / digital outreach.",
+        "Demonstrated ability to earn real editorial mentions, roundup inclusions, and clean referring domains without buying links.",
+        "Strong command of Google Search Console, Bing Webmaster Tools, and web analytics to find ranking opportunities.",
+        "Practical technical SEO knowledge: canonicalization, 301 redirects, internal link architecture, structured data (JSON-LD), and Core Web Vitals.",
+        "Ability to audit SERP competition and identify realistic low-competition keyword clusters.",
+        "Fluent written English capable of crafting natural, high-response editorial pitches."
+      ],
+      "niceToHave": [
+        "Hands-on experience with GEO / AEO (earning citations in ChatGPT, Perplexity, and Google AI Overviews).",
+        "Experience growing web-to-app organic acquisition funnels for iOS and Android apps.",
+        "Comfort working with static sites, Cloudflare, or Markdown repositories."
+      ],
+      "responsibilities": [
+        "Plan and execute ongoing white-hat outreach to app roundups, niche blogs, and relevant directories.",
+        "Analyze Search Console and Bing query data to optimize existing pages ranking in positions 5 to 30.",
+        "Audit internal linking, crawl signals, and indexing health to maximize domain authority efficiency.",
+        "Track competitor rankings and AI assistant citations weekly and turn gaps into outreach targets.",
+        "Report monthly progress tied directly to referring domains, non-branded clicks, and store button clicks."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "2 to 3 examples of sites you grew or clean editorial links you earned.",
+        "Your expected hourly or monthly rate."
+      ],
+      "salary": "$38,000 – $56,000 per year"
+    },
+    {
+      "slug": "senior-seo-growth-specialist",
+      "category": "Growth & Marketing",
+      "title": "Senior SEO & Growth Specialist",
+      "shortTitle": "Senior SEO & Growth",
+      "level": "Senior",
+      "format": "Project or part-time",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior SEO & Growth Specialist to lead organic web acquisition strategy, technical SEO architecture, digital PR, and web-to-app conversion optimization across single and multi-language domains.",
+      "requirements": [
+        "5+ years of SEO leadership experience with verifiable case studies scaling organic traffic from early-stage domains.",
+        "Deep technical SEO mastery: site architecture, crawl budget, canonical hygiene, Cloudflare/edge routing, hreflang internationalization, and schema markup.",
+        "Proven track record earning high-authority links through digital PR, interactive link-magnet tools, and editorial partnerships.",
+        "Strong analytical rigor: hypothesis-driven testing, cohort measurement, and tying SEO traffic to real revenue or app installs.",
+        "Experience navigating major Google Core Updates and maintaining strict content quality standards.",
+        "Clear, concise written communication and executive-level prioritization."
+      ],
+      "niceToHave": [
+        "Direct experience scaling multilingual SEO (Spanish, German, French, Japanese, etc.) for consumer mobile apps.",
+        "Deep expertise in AI search visibility (GEO / AEO) and attribution across web and App Store / Google Play.",
+        "Experience building programmatic or tool-led organic growth loops."
+      ],
+      "responsibilities": [
+        "Own the multi-quarter organic search roadmap from indexation recovery through multilingual scale.",
+        "Design high-converting landing architectures and interactive web tool concepts that earn natural links.",
+        "Direct digital PR and high-authority outreach partnerships while enforcing strict white-hat quality.",
+        "Establish clean web-to-app attribution (Apple campaign tokens, Google Play UTMs) and monthly stage gates.",
+        "Advise directly on domain portfolio strategy, technical trade-offs, and resource allocation."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "2 to 3 verifiable SEO growth case studies (especially early-stage domains or consumer apps).",
+        "Your expected project fee, retainer, or hourly rate."
+      ],
+      "salary": "$58,000 – $82,000 per year"
+    },
+    {
+      "slug": "middle-monetization-aso-specialist",
+      "category": "Growth & Marketing",
+      "title": "Middle Monetization & ASO Specialist",
+      "shortTitle": "Middle Monetization & ASO",
+      "level": "Middle",
+      "format": "Project or part-time",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Monetization & ASO Specialist to optimize App Store and Google Play store presence, keyword rankings, screenshots, and RevenueCat subscription paywalls for consumer mobile apps.",
+      "requirements": [
+        "2+ years of hands-on ASO and mobile growth experience across both Apple App Store and Google Play.",
+        "Strong command of App Store Connect and Google Play Console (keyword fields, subtitles, custom product pages, store listing experiments).",
+        "Practical experience configuring and A/B testing subscription paywalls and offerings in RevenueCat.",
+        "Proficiency with ASO research tools (Astro, AppTweak, Sensor Tower, or MobileAction).",
+        "Ability to read funnel metrics (impressions, page views, conversion rate, trial start rate, renewal rate) and propose focused experiments.",
+        "Good visual judgment for briefing high-converting store screenshots and onboarding screens."
+      ],
+      "niceToHave": [
+        "Experience localizing store metadata across 10+ international markets.",
+        "Familiarity with ethical in-app review prompt timing and rating recovery.",
+        "Experience working on education, lifestyle, or habit-building consumer apps."
+      ],
+      "responsibilities": [
+        "Conduct keyword research and update App Store and Google Play metadata across priority locales.",
+        "Design and analyze screenshot and icon A/B experiments to improve store conversion rates.",
+        "Audit onboarding steps and RevenueCat paywalls, testing copy, pricing displays, and trial lengths.",
+        "Coordinate with designers and developers to implement store assets and paywall changes cleanly.",
+        "Share concise experiment reports after every test cycle with clear next actions."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "1 to 2 live iOS/Android apps you worked on and concrete improvements you drove.",
+        "Your expected project fee or hourly rate."
+      ],
+      "salary": "$46,000 – $66,000 per year"
+    },
+    {
+      "slug": "senior-monetization-aso-specialist",
+      "category": "Growth & Marketing",
+      "title": "Senior Monetization & ASO Specialist",
+      "shortTitle": "Senior Monetization & ASO",
+      "level": "Senior",
+      "format": "Project or part-time",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior Monetization & ASO Specialist to audit and redesign subscription pricing, onboarding conversion, LTV growth, and global App Store / Google Play acquisition.",
+      "requirements": [
+        "4+ years leading monetization, paywall experimentation, and ASO for profitable subscription mobile apps.",
+        "Verifiable track record lifting LTV / ARPU and trial-to-paid conversion across iOS and Android.",
+        "Deep expertise with RevenueCat experiments, pricing psychology, localized tier pricing, introductory offers, and win-back flows.",
+        "Mastery of Apple App Store and Google Play ranking algorithms, multi-language keyword architecture, and conversion optimization.",
+        "Strong cohort-analysis skills to separate short-term trial spikes from true net revenue lift.",
+        "Ability to deliver crisp, prioritized audit roadmaps that a small engineering team can ship fast."
+      ],
+      "niceToHave": [
+        "Experience turning low-LTV utility or content apps into unit-economics-positive paid UA candidates.",
+        "Experience running Apple Search Ads alongside organic ASO to validate high-converting keywords.",
+        "Knowledge of web-to-app subscription funnels."
+      ],
+      "responsibilities": [
+        "Run a complete audit of onboarding, paywall placement, pricing tiers, and store conversion funnels.",
+        "Redesign pricing architecture (weekly, annual, lifetime, and trial strategy) to maximize LTV.",
+        "Build a prioritized 90-day A/B testing roadmap across RevenueCat, App Store Connect, and Google Play.",
+        "Optimize global ASO strategy across 21 app languages, focusing on highest-revenue geographies first.",
+        "Review cohort retention and subscription metrics monthly to guide product and growth decisions."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "2 to 3 subscription mobile app case studies showing LTV, conversion, or ASO lifts.",
+        "Your expected audit fee, retainer, or hourly rate."
+      ],
+      "salary": "$68,000 – $94,000 per year"
+    },
+    {
+      "slug": "junior-ugc-influencer-manager",
+      "category": "Growth & Marketing",
+      "title": "Junior UGC & Influencer Manager",
+      "shortTitle": "Junior Influencer Manager",
+      "level": "Junior",
+      "format": "Part-time or freelance",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Junior UGC & Influencer Manager to discover micro-creators on TikTok, Instagram, and YouTube, manage outreach pipelines, and coordinate content delivery schedules.",
+      "requirements": [
+        "6+ months of experience in influencer outreach, creator coordination, social media, or digital marketing.",
+        "Strong knowledge of TikTok, Instagram Reels, and YouTube Shorts ecosystems and how to spot genuine engagement vs fake followers.",
+        "Organized spreadsheet tracking skills (Google Sheets / Airtable / Notion) for managing 100+ creator leads cleanly.",
+        "Polite, clear, persuasive written English (Upper-Intermediate B2+) for email and DM outreach.",
+        "High reliability in following up on briefs, deadlines, and draft deliveries.",
+        "Ability to work independently on weekly outreach targets in a remote async setup."
+      ],
+      "niceToHave": [
+        "Existing network of micro-creators in education, books, productivity, or lifestyle niches.",
+        "Basic familiarity with UTM tracking links and simple CPM / view-rate math.",
+        "Experience negotiating small fixed-fee or commission-based creator deals."
+      ],
+      "responsibilities": [
+        "Research and qualify micro-creators across TikTok, Instagram Reels, and YouTube Shorts each week.",
+        "Send personalized outreach messages and track responses, rates, and status in a shared tracker.",
+        "Share approved creative briefs with creators and collect drafts on schedule.",
+        "Log published video URLs, views, engagement, and click data after each post goes live.",
+        "Build a repeatable roster of reliable creators for ongoing video batches."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Short note on any creator outreach or social marketing experience you have.",
+        "Your expected hourly or monthly rate and weekly hours available."
+      ],
+      "salary": "$24,000 – $34,000 per year"
+    },
+    {
+      "slug": "middle-ugc-influencer-manager",
+      "category": "Growth & Marketing",
+      "title": "Middle UGC & Influencer Manager",
+      "shortTitle": "Middle Influencer Manager",
+      "level": "Middle",
+      "format": "Part-time or freelance",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle UGC & Influencer Manager to build and manage a cost-efficient micro-creator acquisition channel across TikTok, Instagram Reels, and YouTube Shorts for consumer mobile apps.",
+      "requirements": [
+        "2+ years of proven experience managing UGC creators and micro-influencer campaigns for consumer mobile apps or D2C brands.",
+        "Track record negotiating fair per-video, hybrid retainer, and performance-bonus deals that hit target CPM and CPI.",
+        "Strong creative judgment: able to write high-converting briefs, spot weak hooks in drafts, and give crisp edit feedback.",
+        "Hands-on proficiency tracking creator ROI, install attribution, usage rights, and whitelisting permissions.",
+        "Fluent English communication and confident negotiation skills.",
+        "Self-directed workflow management with clean weekly reporting."
+      ],
+      "niceToHave": [
+        "Experience scaling repeatable organic-account UGC programs (dedicated creator accounts posting daily).",
+        "Experience partnering with Paid UA teams to turn winning organic UGC into Meta / TikTok ads.",
+        "Established roster of vetted English-speaking UGC creators."
+      ],
+      "responsibilities": [
+        "Own the full creator pipeline from sourcing and negotiation to brief writing, draft review, and publishing.",
+        "Test creative angles across creators, double down on high-retention formats, and cut low-return tests quickly.",
+        "Manage creator agreements, usage rights, and milestone payments cleanly.",
+        "Track views, effective CPM, clicks, and attributed installs per creator and format.",
+        "Deliver weekly performance summaries and creative recommendations."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Examples of creator campaigns you managed with results (views, CPM, or installs).",
+        "Your expected hourly or monthly rate."
+      ],
+      "salary": "$38,000 – $56,000 per year"
+    },
+    {
+      "slug": "junior-social-media-manager",
+      "category": "Growth & Marketing",
+      "title": "Junior Social Media Manager",
+      "shortTitle": "Junior Social Media Manager",
+      "level": "Junior",
+      "format": "Part-time or freelance",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Junior Social Media Manager to maintain a consistent, clean daily organic presence across Instagram, TikTok, X, Threads, and Pinterest for consumer mobile apps.",
+      "requirements": [
+        "1+ year of experience managing social media pages (commercial, agency, or strong personal brand accounts).",
+        "Clean visual taste and ability to assemble minimalist posts, carousels, and simple reels in Figma, Canva, or CapCut.",
+        "Accurate, concise written English (Upper-Intermediate B2+) with zero typos.",
+        "Consistent daily execution habits using scheduling tools and content calendars.",
+        "Understanding of native formatting norms across Instagram, TikTok, X, Threads, and Pinterest.",
+        "Ability to monitor comments and engage respectfully without automated spam."
+      ],
+      "niceToHave": [
+        "Experience growing organic mobile app or content accounts from scratch.",
+        "Basic ability to read native platform analytics (reach, saves, shares, profile clicks).",
+        "Comfort working with minimalist dark monochrome design templates."
+      ],
+      "responsibilities": [
+        "Prepare and schedule daily posts, carousels, and short polls from approved brand templates.",
+        "Adapt web guides, app features, and interactive prompts into platform-native social formats.",
+        "Monitor comments, mentions, and messages daily with helpful, human replies.",
+        "Maintain a clean weekly content calendar and track top-performing post formats.",
+        "Compile a concise weekly summary of follower growth, saves, and link clicks."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to 1 to 3 social accounts or sample posts you created.",
+        "Your expected hourly or monthly rate."
+      ],
+      "salary": "$22,000 – $34,000 per year"
+    },
+    {
+      "slug": "middle-paid-ua-specialist",
+      "category": "Growth & Marketing",
+      "title": "Middle Paid User Acquisition Specialist",
+      "shortTitle": "Middle Paid UA Specialist",
+      "level": "Middle",
+      "format": "Project or part-time",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Paid User Acquisition Specialist to set up, optimize, and analyze disciplined small-budget mobile app install campaigns across Apple Ads, Meta Ads, and TikTok Ads.",
+      "requirements": [
+        "2+ years of hands-on Paid UA experience running mobile app install campaigns on Meta Ads, TikTok Ads, and/or Apple Search Ads.",
+        "Solid understanding of mobile attribution, SKAdNetwork, App Store Connect, Google Play Console, and RevenueCat metrics.",
+        "Disciplined creative testing workflow: structuring clean A/B tests, reading hook rate, CTR, CPI, and trial conversion.",
+        "Comfort operating on lean test budgets where cutting unprofitable ad sets quickly matters more than high spend.",
+        "Strong spreadsheet reporting skills and fluent written English."
+      ],
+      "niceToHave": [
+        "Experience running web-to-app acquisition campaigns.",
+        "Experience scaling UGC-led ad creatives for consumer subscription apps.",
+        "Familiarity with Google App Campaigns."
+      ],
+      "responsibilities": [
+        "Launch and manage structured test campaigns across Apple Ads, Meta Ads, and TikTok Ads.",
+        "Verify campaign tracking, events, and RevenueCat subscription attribution before scaling spend.",
+        "Analyze creative performance weekly and write clear iteration briefs for UGC video creators.",
+        "Pause underperforming audiences and creatives strictly against target CPI and ROAS thresholds.",
+        "Deliver concise weekly reports covering spend, installs, trial starts, and Day-7/Day-30 payback."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Examples of mobile app campaigns you managed (channels, scale, and outcomes you can share).",
+        "Your expected project fee, retainer, or hourly rate."
+      ],
+      "salary": "$44,000 – $66,000 per year"
+    },
+    {
+      "slug": "senior-paid-ua-specialist",
+      "category": "Growth & Marketing",
+      "title": "Senior Paid User Acquisition Specialist",
+      "shortTitle": "Senior Paid UA Specialist",
+      "level": "Senior",
+      "format": "Project or part-time",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior Paid User Acquisition Specialist to design profitable mobile acquisition systems, creative testing frameworks, and LTV/CAC payback models for iOS and Android subscription apps.",
+      "requirements": [
+        "4+ years leading Paid UA for consumer subscription mobile apps across Meta Ads, TikTok Ads, and Apple Ads.",
+        "Verifiable track record achieving profitable ROAS and positive LTV/CAC payback on competitive consumer apps.",
+        "Deep mastery of iOS attribution (SKAdNetwork 4, MMP / RevenueCat / web-to-app flows) and cohort-based payback modeling.",
+        "Proven creative strategy expertise: turning raw UGC and product hooks into scalable winning ad concepts.",
+        "Rigorous unit-economics discipline—honest about when product LTV must improve before increasing ad spend.",
+        "Clear executive communication and independent ownership."
+      ],
+      "niceToHave": [
+        "Experience scaling web-to-app quiz or onboarding funnels into mobile subscriptions.",
+        "Experience expanding paid campaigns profitably across Tier-1 and Tier-2 international markets.",
+        "Familiarity with lightweight server-side CAPI / TikTok Events API setups."
+      ],
+      "responsibilities": [
+        "Audit current unit economics, attribution readiness, and channel fit before launching paid spend.",
+        "Architect scalable campaign structures and creative testing frameworks across Meta, TikTok, and Apple Ads.",
+        "Partner with monetization and UGC teams to align ad hooks, onboarding, and paywall payback.",
+        "Build clear cohort LTV/CAC dashboards to govern scale-up and kill thresholds.",
+        "Lead profitable international expansion once core markets clear payback targets."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "2 to 3 consumer mobile app UA case studies showing spend discipline and payback outcomes.",
+        "Your expected advisory fee, monthly retainer, or hourly rate."
+      ],
+      "salary": "$68,000 – $96,000 per year"
+    },
+    {
+      "slug": "middle-product-designer",
+      "category": "Design",
+      "title": "Middle Product & Marketing Designer",
+      "shortTitle": "Middle Product Designer",
+      "level": "Middle",
+      "format": "Project or part-time",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Product & Marketing Designer to craft clean mobile UI flows, App Store and Google Play screenshots, subscription paywalls, and responsive web components.",
+      "requirements": [
+        "2+ years of commercial UI/UX design experience for iOS and Android consumer mobile apps.",
+        "Strong portfolio showing refined typography, dark-mode or minimalist interfaces, and crisp layout hierarchy.",
+        "High proficiency in Figma, component libraries, auto-layout, and developer-ready handoff specs.",
+        "Hands-on experience designing App Store and Google Play screenshot sets and subscription paywall screens.",
+        "Working knowledge of Apple Human Interface Guidelines (including WidgetKit sizes) and Material 3.",
+        "Clear communication and comfort working asynchronously from written product briefs."
+      ],
+      "niceToHave": [
+        "Experience designing onboarding flows tested for conversion uplift.",
+        "Experience creating subtle editorial graphics, illustrations, or motion prototypes.",
+        "Basic understanding of CSS responsive layout constraints."
+      ],
+      "responsibilities": [
+        "Design high-converting App Store and Google Play screenshot sets ready for localization.",
+        "Design mobile app screens for onboarding, paywalls, widgets, settings, and interactive features.",
+        "Create responsive web UI layouts and components that match an existing minimalist monochrome system.",
+        "Prepare clean Figma specs and optimized image assets for Compose Multiplatform, SwiftUI, and web.",
+        "Iterate quickly based on live conversion data and usability feedback."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Link to your design portfolio (mobile apps, store screenshots, or minimalist UI).",
+        "Your expected project fee or hourly rate."
+      ],
+      "salary": "$44,000 – $64,000 per year"
+    },
+    {
+      "slug": "senior-product-designer",
+      "category": "Design",
+      "title": "Senior Product & Marketing Designer",
+      "shortTitle": "Senior Product Designer",
+      "level": "Senior",
+      "format": "Project or part-time",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior Product & Marketing Designer to elevate product craft, conversion-focused onboarding and paywalls, and cohesive brand identity across iOS, Android, and web.",
+      "requirements": [
+        "5+ years of product design experience shipping high-craft consumer mobile apps (iOS and Android).",
+        "Portfolio demonstrating both exceptional visual taste (typography, editorial minimalism, restraint) and measurable conversion impact.",
+        "Deep expertise designing high-converting subscription onboarding flows, paywalls, and App Store visual storytelling.",
+        "Mastery of Figma design systems, native Apple/Android interaction conventions, and accessibility standards.",
+        "Ability to diagnose UX friction independently and propose simple, high-leverage improvements (KISS mindset).",
+        "Direct, concise collaboration with product and engineering teammates."
+      ],
+      "niceToHave": [
+        "Experience designing iOS Home Screen / Lock Screen widgets and subtle micro-animations.",
+        "Experience owning design across a portfolio of multiple consumer apps.",
+        "Hands-on familiarity with HTML/CSS or SwiftUI/Compose layout primitives."
+      ],
+      "responsibilities": [
+        "Audit and redesign core user journeys—first-launch onboarding, paywalls, widgets, and retention loops.",
+        "Define and evolve a compact, scalable Figma design system shared across mobile and web.",
+        "Lead visual creative direction for App Store and Google Play conversion tests.",
+        "Partner directly with engineering during implementation to ensure pixel-level polish and crisp motion.",
+        "Balance calm, editorial brand restraint with clear commercial outcomes."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Portfolio showcasing shipped consumer mobile apps and conversion-focused UI work.",
+        "Your expected project fee or hourly rate."
+      ],
+      "salary": "$66,000 – $96,000 per year"
+    },
+    {
+      "slug": "junior-mobile-developer-kmp",
+      "category": "Mobile Engineering",
+      "title": "Junior Mobile Developer (Kotlin Multiplatform)",
+      "shortTitle": "Junior KMP Developer",
+      "level": "Junior",
+      "format": "Part-time or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Junior Mobile Developer to build UI components, resolve bugs, and support feature development inside a modern Kotlin Multiplatform and Compose Multiplatform mobile codebase targeting Android and iOS.",
+      "requirements": [
+        "1+ year of experience (commercial, internship, or shipped personal apps) with Kotlin and Jetpack Compose.",
+        "Solid understanding of Kotlin coroutines, StateFlow, MVVM state management, and clean code structure.",
+        "Basic familiarity with Kotlin Multiplatform concepts (commonMain, androidMain, iosMain) and Gradle.",
+        "Hands-on experience with local persistence (Room / SQLite) and REST API integration (Ktor or Retrofit).",
+        "Comfort using Git, pull requests, and following clear code review feedback.",
+        "Upper-Intermediate (B2+) written English for async documentation and issue tracking."
+      ],
+      "niceToHave": [
+        "Experience running iOS builds in Xcode on macOS.",
+        "Familiarity with Koin dependency injection and Compose Material 3.",
+        "Basic exposure to RevenueCat or in-app purchases."
+      ],
+      "responsibilities": [
+        "Implement well-scoped Compose Multiplatform UI screens and reusable components from Figma specs.",
+        "Fix UI layout issues, localization text clipping, and reproducible bugs across Android and iOS.",
+        "Wire simple ViewModel states, Room queries, and repository calls following existing project patterns.",
+        "Keep code clean, readable, and minimal under KISS, DRY, and YAGNI principles.",
+        "Document changes clearly in pull requests with before/after screenshots."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Link to your GitHub profile or published Android/KMP apps.",
+        "Your expected hourly or monthly rate and weekly availability."
+      ],
+      "salary": "$32,000 – $46,000 per year"
+    },
+    {
+      "slug": "middle-mobile-developer-kmp",
+      "category": "Mobile Engineering",
+      "title": "Middle Mobile Developer (Kotlin Multiplatform)",
+      "shortTitle": "Middle KMP Developer",
+      "level": "Middle",
+      "format": "Part-time or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Mobile Developer to independently deliver cross-platform features, offline-first data flows, and release updates in a production Kotlin Multiplatform and Compose Multiplatform app for iOS and Android.",
+      "requirements": [
+        "2.5+ years of production mobile development in Kotlin, including 1+ year with Kotlin Multiplatform and Compose Multiplatform.",
+        "Strong practical mastery of Coroutines, Flow/StateFlow, MVVM, Koin DI, Ktor networking, and multiplatform Room (SQLite) migrations.",
+        "Hands-on experience building, debugging, and shipping both Android (Gradle) and iOS (Xcode) targets on macOS.",
+        "Experience integrating RevenueCat subscriptions, local notifications, and platform-specific expect/actual bridges.",
+        "Disciplined engineering habits: clean PRs, careful regression checks, and zero unnecessary abstractions.",
+        "Fluent written English for independent asynchronous delivery."
+      ],
+      "niceToHave": [
+        "Experience building Android Glance widgets and/or iOS WidgetKit extensions.",
+        "Familiarity with multi-language resource pipelines (20+ locales) and RTL/overflow handling.",
+        "Experience profiling Compose recompositions and app cold-start latency."
+      ],
+      "responsibilities": [
+        "Build end-to-end features across shared commonMain code and native androidMain / iosMain integrations.",
+        "Maintain offline-first Room database schemas, migrations, and bundled content updates.",
+        "Implement and test onboarding flows, RevenueCat paywall experiments, and notification schedules.",
+        "Investigate and fix platform-specific crashes, layout regressions, and build/dependency issues.",
+        "Prepare clean release candidates for Google Play Console and App Store Connect."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to GitHub repositories or shipped App Store / Google Play apps.",
+        "Your expected hourly or monthly rate and weekly availability."
+      ],
+      "salary": "$52,000 – $74,000 per year"
+    },
+    {
+      "slug": "senior-mobile-developer-kmp",
+      "category": "Mobile Engineering",
+      "title": "Senior Mobile Developer (Kotlin Multiplatform)",
+      "shortTitle": "Senior KMP Developer",
+      "level": "Senior",
+      "format": "Part-time or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior Mobile Developer (Kotlin Multiplatform) to take technical ownership of shared architecture, iOS/Android release reliability, performance optimization, and native platform integrations.",
+      "requirements": [
+        "5+ years of production mobile engineering experience, with 2+ years shipping real apps in Kotlin Multiplatform and Compose Multiplatform.",
+        "Deep expertise across KMP architecture, Gradle build optimization, Kotlin/Native memory and Swift interop, and Room multiplatform schemas.",
+        "Proven ownership of complex native integrations: iOS WidgetKit, Android widgets, StoreKit 2 / Google Play Billing via RevenueCat, and background notifications.",
+        "Strong debugging and profiling skills across both Android Studio and Xcode (startup time, memory, frame drops, crash triage).",
+        "Pragmatic KISS / DRY / YAGNI engineering judgment—favoring simple, rock-solid designs over over-engineered frameworks.",
+        "Proven ability to own full release cycles autonomously in a remote environment."
+      ],
+      "niceToHave": [
+        "Experience maintaining shared libraries or design systems across multiple consumer KMP apps.",
+        "Strong Swift and SwiftUI proficiency alongside Kotlin.",
+        "Experience setting up clean CI/CD release pipelines for App Store Connect and Google Play."
+      ],
+      "responsibilities": [
+        "Own technical architecture, code quality, and long-term maintainability of the Kotlin Multiplatform codebase.",
+        "Lead complex features including native widgets, subscription/billing flows, offline sync, and AI API integrations.",
+        "Optimize cold-start speed, binary size, scroll smoothness, and crash-free session rates on iOS and Android.",
+        "Upgrade Kotlin, Compose Multiplatform, Gradle, and iOS SDK dependencies cleanly with zero regressions.",
+        "Review code from other contributors and guide pragmatic technical decisions across the team."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to shipped iOS/Android KMP apps or technical repositories.",
+        "Your expected hourly or monthly rate and weekly availability."
+      ],
+      "salary": "$78,000 – $106,000 per year"
+    },
+    {
+      "slug": "middle-ios-developer-swift",
+      "category": "Mobile Engineering",
+      "title": "Middle iOS Developer (Swift & WidgetKit)",
+      "shortTitle": "Middle iOS Developer",
+      "level": "Middle",
+      "format": "Project or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle iOS Developer focused on Swift, SwiftUI, and WidgetKit to build and polish native Apple extensions and shell integrations around a Kotlin Multiplatform core.",
+      "requirements": [
+        "2.5+ years of commercial iOS development experience using Swift and SwiftUI.",
+        "Hands-on experience shipping iOS Home Screen and Lock Screen widgets with WidgetKit and App Groups data sharing.",
+        "Solid understanding of iOS app lifecycles, local UserNotifications, StoreKit / RevenueCat, and Xcode signing/provisioning.",
+        "Ability to work cleanly with shared frameworks (XCFrameworks / Kotlin Multiplatform iOS binaries).",
+        "Careful eye for native Apple UI details across iPhone and iPad screen sizes.",
+        "Upper-Intermediate (B2+) written English and reliable async delivery."
+      ],
+      "niceToHave": [
+        "Experience with Live Activities, Interactive Widgets, or App Intents.",
+        "Prior experience integrating Kotlin Multiplatform frameworks into Xcode projects.",
+        "Familiarity with iOS crash symbolication and TestFlight release management."
+      ],
+      "responsibilities": [
+        "Build and refine Home Screen and Lock Screen widgets in SwiftUI and WidgetKit with dependable timeline updates.",
+        "Maintain shared App Group storage and clean bridges between native Swift extensions and shared app logic.",
+        "Resolve iOS-specific layout, notification, StoreKit/RevenueCat, and Xcode build issues.",
+        "Verify responsive polish across current iOS versions, Dynamic Type, and iPadOS.",
+        "Support smooth TestFlight and App Store Connect submissions."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to shipped App Store apps (especially apps with WidgetKit extensions) or GitHub repos.",
+        "Your expected project fee or hourly rate."
+      ],
+      "salary": "$52,000 – $74,000 per year"
+    },
+    {
+      "slug": "senior-ios-developer-swift",
+      "category": "Mobile Engineering",
+      "title": "Senior iOS Developer (Swift & WidgetKit)",
+      "shortTitle": "Senior iOS Developer",
+      "level": "Senior",
+      "format": "Project or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior iOS Developer to own native Apple architecture, WidgetKit performance, Kotlin Multiplatform/Swift interop, StoreKit 2 edge cases, and App Store release quality.",
+      "requirements": [
+        "5+ years of production iOS engineering experience with deep mastery of Swift, SwiftUI, UIKit interop, and modern concurrency (async/await).",
+        "Extensive production experience with WidgetKit (Home Screen, Lock Screen, timeline budgets, App Groups, memory limits).",
+        "Deep knowledge of StoreKit 2, RevenueCat entitlement edge cases, App Review guidelines, and iOS background execution limits.",
+        "Proven experience diagnosing Xcode build performance, linking issues, and Kotlin Multiplatform / Swift framework interop.",
+        "Strong Instruments profiling skills (memory, launch latency, battery, and widget rendering).",
+        "Independent ownership and concise, clear technical communication."
+      ],
+      "niceToHave": [
+        "Experience supporting iPadOS, macOS Apple Silicon, or visionOS targets from a single codebase.",
+        "Deep familiarity with App Intents, Shortcuts, and iOS 18+ / 26+ native system integrations.",
+        "Working knowledge of Kotlin and Gradle."
+      ],
+      "responsibilities": [
+        "Architect rock-solid WidgetKit extensions, App Intents, and native Apple platform experiences.",
+        "Maintain clean, low-friction Swift-to-KMP interop layers and reproducible Xcode project settings.",
+        "Profile and optimize cold launch speed, memory usage, and frame stability on older and newest iPhones.",
+        "Resolve complex StoreKit / RevenueCat, notification delivery, and App Store review edge cases.",
+        "Ensure every App Store release meets Apple’s highest polish and stability standards."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to shipped iOS apps or GitHub work demonstrating native Apple craft.",
+        "Your expected project fee or hourly rate."
+      ],
+      "salary": "$78,000 – $106,000 per year"
+    },
+    {
+      "slug": "junior-frontend-developer",
+      "category": "Web & Back-End",
+      "title": "Junior Front-End Developer",
+      "shortTitle": "Junior Front-End Developer",
+      "level": "Junior",
+      "format": "Project or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Junior Front-End Developer to build clean, responsive static pages and small interactive UI components in semantic HTML, modern CSS, and vanilla JavaScript.",
+      "requirements": [
+        "1+ year of experience (commercial, freelance, or strong portfolio projects) with HTML5, modern CSS (Grid, Flexbox, custom properties), and vanilla JavaScript.",
+        "Strong eye for spacing, responsive breakpoints, and pixel-accurate implementation from designs or reference layouts.",
+        "Understanding of semantic HTML, keyboard focus states, and accessible markup (ARIA where appropriate).",
+        "Ability to write clean, dependency-free JavaScript without reaching for heavy frameworks.",
+        "Comfort working with Git and testing across desktop Chrome/Safari and mobile viewports.",
+        "Upper-Intermediate (B2+) written English."
+      ],
+      "niceToHave": [
+        "Basic familiarity with Python static HTML templates.",
+        "Awareness of Core Web Vitals (LCP, CLS, INP) and image optimization (WebP).",
+        "Experience building dark-mode minimalist interfaces."
+      ],
+      "responsibilities": [
+        "Build and polish responsive static HTML/CSS pages following our existing design system.",
+        "Implement small, clean vanilla JavaScript interactions (filters, forms, tabs, copy helpers).",
+        "Test layouts carefully across desktop and mobile screen widths with zero console errors.",
+        "Keep CSS and JS lean, readable, and free of unused styles or third-party bloat.",
+        "Integrate template updates cleanly into our static site build workflow."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to 2 to 3 live sites or GitHub projects built with HTML, CSS, and JS.",
+        "Your expected project or hourly rate."
+      ],
+      "salary": "$30,000 – $42,000 per year"
+    },
+    {
+      "slug": "middle-frontend-developer",
+      "category": "Web & Back-End",
+      "title": "Middle Front-End Developer",
+      "shortTitle": "Middle Front-End Developer",
+      "level": "Middle",
+      "format": "Project or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Front-End Developer to build interactive browser tools, fast static web applications, and polished responsive interfaces hosted on Cloudflare Workers.",
+      "requirements": [
+        "2.5+ years of commercial front-end development experience with mastery of semantic HTML, modern CSS, and vanilla JavaScript / TypeScript.",
+        "Proven experience building interactive client-side web tools (quizzes, calculators, filterable directories, shareable result cards) with crisp UX.",
+        "Strong web performance discipline: consistently achieving 95 to 100 mobile PageSpeed scores with minimal JS payloads.",
+        "Solid accessibility knowledge (keyboard navigation, focus management, reduced motion, screen-reader semantics).",
+        "Comfort working with static site generators (Python or Node) and Cloudflare Workers / static hosting.",
+        "Independent delivery and clean, minimal code structure."
+      ],
+      "niceToHave": [
+        "Experience with Canvas / subtle lightweight web animations that respect prefers-reduced-motion.",
+        "Knowledge of technical SEO markup (canonicals, Open Graph, JSON-LD, hreflang).",
+        "Experience building embeddable web widgets (such as Notion embeds)."
+      ],
+      "responsibilities": [
+        "Build self-contained, zero-bloat interactive web tools directly from structured JSON data.",
+        "Implement smooth, accessible UI states across desktop and mobile browsers (Safari, Chrome, Firefox).",
+        "Maintain sub-second load speeds and strict Core Web Vitals on every new page and component.",
+        "Update static build templates cleanly while preserving offline local preview compatibility.",
+        "Review and verify live preview deployments before production release."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to 2 to 3 live web apps, interactive tools, or GitHub repos you built.",
+        "Your expected project or hourly rate."
+      ],
+      "salary": "$48,000 – $68,000 per year"
+    },
+    {
+      "slug": "senior-frontend-developer",
+      "category": "Web & Back-End",
+      "title": "Senior Front-End Developer",
+      "shortTitle": "Senior Front-End Developer",
+      "level": "Senior",
+      "format": "Project or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior Front-End Developer to own web architecture, Core Web Vitals performance engineering, interactive web apps, and multi-language static site scaling on Cloudflare Workers.",
+      "requirements": [
+        "5+ years of front-end engineering experience building ultra-fast, high-craft consumer web experiences.",
+        "Deep expertise in browser rendering internals, Core Web Vitals optimization (LCP, CLS, INP), CSS architecture, and vanilla JS / TypeScript.",
+        "Proven experience architecting multi-language static or edge-rendered sites (clean routing, hreflang, zero duplicate canonicals).",
+        "High visual and interaction craft—able to build memorable interactive tools and refined motion without framework bloat.",
+        "Strong practical knowledge of Cloudflare Workers, HTTP caching headers, CSP/security headers, and accessibility.",
+        "Pragmatic KISS / YAGNI architecture judgment and autonomous execution."
+      ],
+      "niceToHave": [
+        "Experience building high-converting web-to-app funnels and interactive acquisition tools.",
+        "Proficiency with Python static site pipelines or lightweight Vite/esbuild toolchains.",
+        "Experience across a portfolio of multiple content-heavy web properties."
+      ],
+      "responsibilities": [
+        "Architect scalable static and interactive web systems across single and multi-language domains.",
+        "Lead complex interactive browser applications and embeddable widgets from prototype to production.",
+        "Maintain 99 to 100 mobile Lighthouse scores as page counts and interactive features grow.",
+        "Partner on Cloudflare Workers edge routing, caching, analytics, and clean technical SEO.",
+        "Set lightweight front-end standards and review pull requests for simplicity and performance."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to high-craft, high-performance web projects or repositories you architected.",
+        "Your expected project or hourly rate."
+      ],
+      "salary": "$72,000 – $98,000 per year"
+    },
+    {
+      "slug": "middle-backend-developer",
+      "category": "Web & Back-End",
+      "title": "Middle Back-End Developer",
+      "shortTitle": "Middle Back-End Developer",
+      "level": "Middle",
+      "format": "Project or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Back-End Developer to build and maintain compact HTTP APIs, Cloudflare Workers edge services, LLM API proxies, and automated content pipelines.",
+      "requirements": [
+        "2.5+ years of production back-end experience with TypeScript/Node.js, Python, or Kotlin (Ktor).",
+        "Solid experience building REST/HTTP APIs with proper validation, structured error handling, rate limiting, and caching.",
+        "Hands-on experience with serverless or edge platforms (Cloudflare Workers, D1/KV, or AWS Lambda).",
+        "Working knowledge of SQLite / SQL databases, JSON data validation, and safe secret management.",
+        "Familiarity integrating third-party LLM APIs with timeout, retry, and usage-limit controls.",
+        "Clear written English and clean, testable code habits."
+      ],
+      "niceToHave": [
+        "Experience with RevenueCat webhooks and mobile receipt/entitlement verification.",
+        "Experience building lightweight Google API / Search Console / Analytics data sync jobs.",
+        "Familiarity with Cloudflare Workers Observability and edge redirect routing."
+      ],
+      "responsibilities": [
+        "Build and maintain lightweight HTTP endpoints and routing logic on Cloudflare Workers or compact cloud services.",
+        "Implement safe rate limiting, token budgets, and caching for in-app LLM API endpoints.",
+        "Maintain automated data import, validation, and export scripts for multi-language content catalogs.",
+        "Monitor logs, latency, and error rates to keep uptime high and monthly cloud costs minimal.",
+        "Document endpoints, environment variables, and deployment steps clearly."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to GitHub repos or short descriptions of APIs and edge services you built.",
+        "Your expected project or hourly rate."
+      ],
+      "salary": "$52,000 – $74,000 per year"
+    },
+    {
+      "slug": "senior-backend-developer",
+      "category": "Web & Back-End",
+      "title": "Senior Back-End Developer",
+      "shortTitle": "Senior Back-End Developer",
+      "level": "Senior",
+      "format": "Project or contract",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Senior Back-End Developer to architect lean, resilient serverless and edge infrastructure, cost-controlled AI gateways, and scalable data automation across mobile and web products.",
+      "requirements": [
+        "5+ years of production back-end engineering experience across distributed HTTP APIs, edge computing, and cloud data workflows.",
+        "Deep expertise with Cloudflare Workers (Workers, D1, R2, KV, Queues) and/or Kotlin (Ktor), TypeScript, or Python backend services.",
+        "Proven experience designing production LLM gateways with abuse protection, per-user quotas, streaming, fallbacks, and strict cost controls.",
+        "Strong security engineering fundamentals: authentication, secret isolation, webhook verification, and least-privilege IAM.",
+        "Track record keeping infrastructure ultra-lean, observable, and reliable without over-engineering.",
+        "Autonomous ownership and clear architectural collaboration with product and engineering leads."
+      ],
+      "niceToHave": [
+        "Experience supporting offline-first mobile apps (content sync bundles, versioning, CDN caching).",
+        "Experience with RevenueCat server webhooks, billing analytics, or multi-app shared backends.",
+        "Familiarity with SQLite/WAL local desktop tooling or MCP server protocols."
+      ],
+      "responsibilities": [
+        "Architect low-cost, high-reliability edge APIs and AI proxy infrastructure serving mobile apps globally.",
+        "Design abuse prevention, rate limiting, cost telemetry, and graceful fallback behavior for AI features.",
+        "Optimize multi-language content pipelines, CDN caching, and Cloudflare edge rules across domains.",
+        "Establish clean observability, alerting, and zero-downtime deployment workflows.",
+        "Keep total operational complexity and recurring server costs minimal."
+      ],
+      "applyChecklist": [
+        "Your CV.",
+        "Links to GitHub or concise summaries of serverless, edge, or AI backend systems you architected.",
+        "Your expected project or hourly rate."
+      ],
+      "salary": "$78,000 – $106,000 per year"
+    },
+    {
+      "slug": "junior-mobile-qa-engineer",
+      "category": "Quality Assurance",
+      "title": "Junior Mobile QA Engineer",
+      "shortTitle": "Junior Mobile QA",
+      "level": "Junior",
+      "format": "Part-time or per-release",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Junior Mobile QA Engineer to run structured pre-release test checklists on real iOS and Android devices and verify UI quality across multiple screen sizes and languages.",
+      "requirements": [
+        "6+ months of experience (commercial, internship, or structured projects) in mobile QA testing on iOS and Android.",
+        "Access to physical iOS (iPhone) and Android test devices.",
+        "Ability to execute regression checklists methodically and spot subtle layout, typography, and localization bugs.",
+        "Skill writing clear, concise bug reports with exact reproduction steps, OS/device info, and screenshots or screen recordings.",
+        "Familiarity with TestFlight and Google Play Internal Testing builds.",
+        "Upper-Intermediate (B2+) written English and reliable availability around release windows."
+      ],
+      "niceToHave": [
+        "Basic experience testing in-app purchases in Apple Sandbox or Google Play test accounts.",
+        "Experience checking Home Screen and Lock Screen widgets or push/local notifications.",
+        "Basic familiarity with browser DevTools for quick responsive web checks."
+      ],
+      "responsibilities": [
+        "Run structured manual regression checks on TestFlight and Android release candidates before launch.",
+        "Verify core app flows, offline mode, widgets, notifications, and multi-language UI fit.",
+        "File clear, reproducible bug reports with exact steps and visual evidence.",
+        "Retest fixed bugs promptly and verify clean upgrades from previous store versions.",
+        "Keep release test checklists updated as new features ship."
+      ],
+      "applyChecklist": [
+        "Your CV and the physical iOS / Android devices you own.",
+        "Short note on mobile apps you tested.",
+        "Your expected hourly or per-release rate."
+      ],
+      "salary": "$26,000 – $38,000 per year"
+    },
+    {
+      "slug": "middle-mobile-qa-engineer",
+      "category": "Quality Assurance",
+      "title": "Middle Mobile QA Engineer",
+      "shortTitle": "Middle Mobile QA",
+      "level": "Middle",
+      "format": "Part-time or per-release",
+      "location": "Worldwide",
+      "badge": "REMOTE",
+      "about": "We are looking for a Middle Mobile QA Engineer to own release quality across iOS, iPadOS, and Android—covering subscription billing edge cases, offline database migrations, widgets, and 21 localized languages.",
+      "requirements": [
+        "2+ years of commercial mobile QA experience testing production iOS and Android apps.",
+        "Hands-on expertise testing subscription flows (trials, upgrades, cancellations, restores, offline entitlements) in Apple Sandbox, Google Play, and RevenueCat.",
+        "Experience testing offline-first apps, local database upgrade migrations, Home/Lock Screen widgets, and timezone/notification edge cases.",
+        "Ability to inspect device logs (Xcode Console, Logcat, crash reports) and isolate root causes clearly for developers.",
+        "Access to physical iOS and Android devices and strong ownership of release sign-off.",
+        "Fluent written English and proactive risk-based testing mindset."
+      ],
+      "niceToHave": [
+        "Experience testing Kotlin Multiplatform apps across both platforms.",
+        "Ability to write lightweight automated smoke checks (Maestro, Playwright, or XCTest/Espresso) when useful.",
+        "Experience verifying web redirects, responsive layouts, and analytics events."
+      ],
+      "responsibilities": [
+        "Own risk-based test planning and release sign-off for iOS, iPadOS, and Android releases.",
+        "Design and run thorough test scenarios for RevenueCat paywalls, offline Room migrations, widgets, and 21 languages.",
+        "Capture device logs, crash traces, and minimal reproduction paths to speed up engineering fixes.",
+        "Catch edge-case regressions on upgrades, low connectivity, Dark/Light mode, and Dynamic Type.",
+        "Continuously sharpen release checklists so every store submission ships cleanly."
+      ],
+      "applyChecklist": [
+        "Your CV and the physical iOS / Android devices you test on.",
+        "Summary of production mobile apps you supported (especially subscription or widget apps).",
+        "Your expected hourly or per-release rate."
+      ],
+      "salary": "$40,000 – $58,000 per year"
+    }
+  ]
+}
