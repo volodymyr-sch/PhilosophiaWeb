@@ -29,7 +29,7 @@ QUESTIONS = DATA / "questions"
 CANONICAL = "https://philosophiaquotes.com"
 APP_STORE = "https://apps.apple.com/us/app/philosophy-daily-quotes/id6746213108"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.vlsch.serenity"
-CSS_VERSION = "20261213-3"
+CSS_VERSION = "20261216-1"
 HUB_MODIFIED = "2026-12-08"
 
 INITIAL_AUTHORS = (
@@ -1246,15 +1246,68 @@ def question_links(questions: list[dict], section: str, slug: str) -> str:
     return f'<h2 id="questions">Questions and answers</h2><ul>{links}</ul>' if links else ""
 
 
-def question_page(page: dict, questions: list[dict]) -> str:
+def read_questions_aeo() -> dict:
+    return json.loads((DATA / "questions-aeo.json").read_text(encoding="utf-8"))
+
+
+def key_facts_section(key_facts: list[dict], heading: str = "Answer overview") -> str:
+    rows = "".join(
+        f'<div><dt>{esc(item["term"])}</dt><dd>{inline_html(item["value"])}</dd></div>'
+        for item in key_facts
+    )
+    return (
+        '<section class="source-lens" id="key-facts" aria-labelledby="key-facts-title">'
+        f'<div><p class="eyebrow">Key facts</p><h2 id="key-facts-title">{esc(heading)}</h2></div>'
+        f"<dl>{rows}</dl></section>"
+    )
+
+
+def faq_items_html(faqs: list[dict]) -> str:
+    return "".join(
+        f'<details class="faq-item"><summary>{esc(item["q"])}</summary>'
+        f'<div class="faq-answer"><p>{esc(item["a"])}</p></div></details>'
+        for item in faqs
+    )
+
+
+def faq_json_ld(faqs: list[dict]) -> dict:
+    return {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["q"],
+                "acceptedAnswer": {"@type": "Answer", "text": item["a"]},
+            }
+            for item in faqs
+        ],
+    }
+
+
+def validate_question_links(slug: str, raw_text: str, by_slug: dict[str, dict]) -> None:
+    for _, url in re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", raw_text):
+        if url.startswith(("http://", "https://")):
+            continue
+        if url.startswith("../"):
+            if not (SITE / url[3:]).exists():
+                raise SystemExit(f"{slug}: broken in-text link {url}")
+        elif url.removesuffix(".html") not in by_slug:
+            raise SystemExit(f"{slug}: broken in-text question link {url}")
+
+
+def question_page(page: dict, questions: list[dict], questions_aeo: dict) -> str:
     slug = page["slug"]
     path = f"/questions/{slug}.html"
+    page_aeo = questions_aeo["pages"][slug]
+    modified_date = max(page["published"], questions_aeo["updated"])
+    page_title = page["title"] if page["title"].endswith("| Philosophia") else f'{page["title"]} | Philosophia'
     text, _, app_box = page["body"].rpartition("\n## ")
     app_blocks = [block.strip() for block in app_box.split("\n\n") if block.strip()]
     if len(app_blocks) != 3 or not app_blocks[2].startswith("**Button:**"):
         raise SystemExit(f"{slug}: the last section must be a heading, one paragraph, and the Button line.")
 
-    article, toc = [], []
+    article, toc = [], ['<a href="#key-facts">Key facts</a>']
+    key_facts_inserted = False
     for block in (block.strip() for block in text.split("\n\n")):
         if not block or block.startswith("# "):
             continue  # The title is at the top of the page.
@@ -1273,18 +1326,28 @@ def question_page(page: dict, questions: list[dict]) -> str:
             article.append(f"<ul>{items}</ul>")
         elif block.startswith("**Short answer:**"):
             article.append(f'<div class="answer-box"><p>{inline_html(block)}</p></div>')
+            article.append(
+                key_facts_section(page_aeo["keyFacts"], page_aeo.get("overviewTitle", "Answer overview"))
+            )
+            key_facts_inserted = True
         else:
             article.append(f"<p>{inline_html(block)}</p>")
 
+    if not key_facts_inserted:
+        article.insert(
+            0,
+            key_facts_section(page_aeo["keyFacts"], page_aeo.get("overviewTitle", "Answer overview")),
+        )
+
+    article.append(
+        f'<h2 id="faq">Frequently asked questions</h2><div class="faq-list">{faq_items_html(page_aeo["faqs"])}</div>'
+    )
+    toc.append('<a href="#faq">FAQ</a>')
+
     by_slug = {other["slug"]: other for other in questions}
-    for _, url in re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", text):
-        if url.startswith(("http://", "https://")):
-            continue
-        if url.startswith("../"):
-            if not (SITE / url[3:]).exists():
-                raise SystemExit(f"{slug}: broken in-text link {url}")
-        elif url.removesuffix(".html") not in by_slug:
-            raise SystemExit(f"{slug}: broken in-text question link {url}")
+    validate_question_links(slug, text, by_slug)
+    for fact in page_aeo["keyFacts"]:
+        validate_question_links(slug, fact["value"], by_slug)
     cards = []
     for entry in page["related"]:
         target, _, label = (part.strip() for part in entry.partition("|"))
@@ -1315,21 +1378,23 @@ def question_page(page: dict, questions: list[dict]) -> str:
                 "@type": "Article",
                 "headline": page["heading"],
                 "description": page["description"],
+                "image": f"{CANONICAL}/assets/app-store/originals/social-card.png",
                 "mainEntityOfPage": CANONICAL + path,
                 "datePublished": page["published"],
-                "dateModified": page["published"],
+                "dateModified": modified_date,
                 "inLanguage": "en-US",
                 "author": {"@id": f"{CANONICAL}/#organization"},
                 "publisher": {"@id": f"{CANONICAL}/#organization"},
             },
+            faq_json_ld(page_aeo["faqs"]),
             breadcrumb_json([("Home", "/"), ("Questions", "/questions/"), (page["label"], path)]),
         ],
     }
     crumbs = [("Home", "/index.html"), ("Questions", "/questions/index.html"), (page["label"], path)]
-    updated = date.fromisoformat(page["published"]).strftime("%B %-d, %Y")
+    updated = date.fromisoformat(modified_date).strftime("%B %-d, %Y")
     return (
         head(
-            title=page["title"],
+            title=page_title,
             description=page["description"],
             canonical_path=path,
             page_type="article",
@@ -1361,22 +1426,28 @@ def question_page(page: dict, questions: list[dict]) -> str:
     )
 
 
-def questions_hub_page(questions: list[dict]) -> str:
+def questions_hub_page(questions: list[dict], questions_aeo: dict) -> str:
     data = json.loads((DATA / "philosophical-questions.json").read_text(encoding="utf-8"))
     sections = data["sections"]
+    hub_aeo = questions_aeo["hub"]
     live_authors = set(INITIAL_AUTHORS)
     modified = max(
-        [data.get("updated", HUB_MODIFIED)] + [q["published"] for q in questions]
+        [data.get("updated", HUB_MODIFIED), questions_aeo["updated"]] + [q["published"] for q in questions]
     )
+    updated_label = date.fromisoformat(modified).strftime("%B %-d, %Y")
+    by_slug = {page["slug"]: page for page in questions}
+    for fact in hub_aeo["keyFacts"]:
+        validate_question_links("questions-hub", fact["value"], by_slug)
     path = "/questions/"
     title = "28 Philosophical Questions to Think About, With Quotes | Philosophia"
     description = (
         "28 classic philosophical questions on meaning, ethics, knowledge, free will, and society. "
         "Each question pairs with an audited quote and its exact source work."
     )
-    toc_links = []
+    toc_links = ['<a href="#key-facts">Key facts</a>']
     prose_parts = [
-        '<div class="answer-box"><p><strong>Short answer:</strong> Philosophical questions examine meaning, morality, truth, free will, and society—topics that facts alone cannot settle. Below are 28 classic questions grouped by branch, each paired with one audited quote and its exact work, followed by 9 sourced quote answers.</p></div>'
+        '<div class="answer-box"><p><strong>Short answer:</strong> Philosophical questions examine meaning, morality, truth, free will, and society—topics that facts alone cannot settle. Below are 28 classic questions grouped by branch, each paired with one audited quote and its exact work, followed by 9 sourced quote answers.</p></div>',
+        key_facts_section(hub_aeo["keyFacts"], hub_aeo.get("overviewTitle", "Collection overview")),
     ]
     num = 0
     for sec_idx, sec in enumerate(sections):
@@ -1410,12 +1481,22 @@ def questions_hub_page(questions: list[dict]) -> str:
                 'sourced quote each morning in Philosophia.</p></div>'
             )
 
-    toc_links.append('<a href="#sourced-answers">9 sourced quote answers</a>')
+    toc_links.append(f'<a href="#sourced-answers">{len(questions)} sourced quote answers</a>')
+    toc_links.append('<a href="#faq">FAQ</a>')
     question_cards = "".join(
         f'<a class="library-card" href="{page["slug"]}.html"><span>{esc(page["label"])}</span>'
         f'<h2>{esc(page["heading"])}</h2><p>{esc(page["description"])}</p><small>Read the answer →</small></a>'
         for page in questions
     )
+    item_list = [
+        {
+            "@type": "ListItem",
+            "position": pos,
+            "name": page["heading"],
+            "url": f"{CANONICAL}/questions/{page['slug']}.html",
+        }
+        for pos, page in enumerate(questions, start=1)
+    ]
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1427,7 +1508,14 @@ def questions_hub_page(questions: list[dict]) -> str:
                 "dateModified": modified,
                 "inLanguage": "en-US",
                 "isPartOf": {"@id": f"{CANONICAL}/#website"},
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "name": "Sourced Quote Answers",
+                    "numberOfItems": len(questions),
+                    "itemListElement": item_list,
+                },
             },
+            faq_json_ld(hub_aeo["faqs"]),
             breadcrumb_json([("Home", "/"), ("Philosophical questions", path)]),
         ],
     }
@@ -1449,7 +1537,7 @@ def questions_hub_page(questions: list[dict]) -> str:
         <p class="eyebrow">Philosophical questions</p>
         <h1>{num} philosophical questions to think about</h1>
         <p class="lede">Big questions on meaning, ethics, truth, free will, and society—each paired with one audited quote and the exact work it comes from.</p>
-        <div class="guide-meta"><span>{num} open questions</span><span>{len(questions)} sourced answers</span><span>Audited quotes</span></div>
+        <div class="guide-meta"><span>{num} open questions</span><span>{len(questions)} sourced answers</span><span>Audited quotes</span><span>Updated {updated_label}</span></div>
       </div></header>
       <div class="container guide-layout">
         <article class="prose">{"".join(prose_parts)}</article>
@@ -1459,6 +1547,11 @@ def questions_hub_page(questions: list[dict]) -> str:
         <p class="eyebrow">Quote checks and topic answers</p>
         <h2 id="sourced-answers-title">Sourced answers to specific quote questions</h2>
         <div class="library-grid">{question_cards}</div>
+      </div></section>
+      <section class="section section-tight hub-faq" id="faq" aria-labelledby="questions-faq-title"><div class="container">
+        <p class="eyebrow">Questions FAQ</p>
+        <h2 id="questions-faq-title">Frequently asked questions</h2>
+        <div class="faq-list">{faq_items_html(hub_aeo["faqs"])}</div>
       </div></section>
       {store_cta("questions-index", "Keep one real philosophical thought in your day.", "Get one sourced quote each morning as a notification or widget, and explore 26 schools of philosophy in Philosophia.")}
     </main>
@@ -1483,6 +1576,53 @@ PIN_ICON = (
     '<path fill="currentColor" d="M8 1.2A4.8 4.8 0 0 0 3.2 6c0 3.55 4.17 8.15 4.35 8.34a.6.6 0 0 0 .9 0C8.63 14.15 12.8 9.55 12.8 6A4.8 4.8 0 0 0 8 1.2zm0 6.5A1.7 1.7 0 1 1 8 4.3a1.7 1.7 0 0 1 0 3.4z"/>'
     "</svg>"
 )
+
+
+REMOTE_COUNTRIES = (
+    "United States",
+    "United Kingdom",
+    "Canada",
+    "Germany",
+    "Poland",
+    "Ukraine",
+    "Netherlands",
+    "France",
+    "Spain",
+    "Italy",
+    "Romania",
+    "Czechia",
+    "Portugal",
+    "Ireland",
+)
+
+
+def parse_job_salary(salary_text: str) -> dict | None:
+    match = re.search(r"\$([\d,]+)\s*[–-]\s*\$([\d,]+)\s+per\s+(year|hour)\b", salary_text, re.I)
+    if not match:
+        return None
+    min_val = int(match.group(1).replace(",", ""))
+    max_val = int(match.group(2).replace(",", ""))
+    unit = "YEAR" if match.group(3).lower() == "year" else "HOUR"
+    return {
+        "@type": "MonetaryAmount",
+        "currency": "USD",
+        "value": {
+            "@type": "QuantitativeValue",
+            "minValue": min_val,
+            "maxValue": max_val,
+            "unitText": unit,
+        },
+    }
+
+
+def job_employment_types(fmt: str) -> list[str]:
+    lower = fmt.lower()
+    types = []
+    if "part-time" in lower:
+        types.append("PART_TIME")
+    if any(word in lower for word in ("contract", "freelance", "project", "per-video", "per-release")):
+        types.append("CONTRACTOR")
+    return types or ["CONTRACTOR"]
 
 
 def career_mailto(email: str, role_title: str | None = None) -> str:
@@ -1538,16 +1678,17 @@ def careers_hub_page(careers_data: dict) -> str:
     roles = careers_data["roles"]
     categories = careers_data["categories"]
     path = "/careers/"
-    title = "Careers & Open Vacancies"
+    title = f"Remote Tech, Mobile & Marketing Jobs ({len(roles)} Open Vacancies) | Philosophia"
     description = (
-        "Browse remote freelance, project, and part-time vacancies across engineering, "
-        "growth, design, content, and quality assurance."
+        f"Browse {len(roles)} remote freelance, project, and part-time vacancies across mobile engineering, "
+        "web development, design, growth marketing, content, and QA. Transparent USD ranges; direct CV email."
     )
 
     cat_options = [(c, sum(1 for r in roles if r["category"] == c)) for c in categories]
 
     cards_html = []
-    for role in roles:
+    item_list = []
+    for pos, role in enumerate(roles, start=1):
         search_blob = " ".join(
             [
                 role["title"],
@@ -1574,8 +1715,35 @@ def careers_hub_page(careers_data: dict) -> str:
             f"</div>"
             f"</a>"
         )
+        item_list.append(
+            {
+                "@type": "ListItem",
+                "position": pos,
+                "name": role["title"],
+                "url": f"{CANONICAL}/careers/{role['slug']}.html",
+            }
+        )
 
     general_mailto = career_mailto(email)
+    hub_faqs = [
+        (
+            "Are all open vacancies 100% remote?",
+            "Yes. Every listed role is 100% remote and asynchronous, open to specialists worldwide across freelance, project, contract, and part-time formats.",
+        ),
+        (
+            "How are compensation ranges listed?",
+            "Every vacancy displays a transparent USD compensation range based on European mid-market benchmarks (per year pro-rata, per hour, or per video).",
+        ),
+        (
+            "How do I apply for an open role?",
+            f"Open any vacancy page to review full requirements and send your CV, portfolio links, and expected rate directly to {email}.",
+        ),
+    ]
+    hub_faq_html = "".join(
+        f'<details class="faq-item"><summary>{esc(q)}</summary>'
+        f'<div class="faq-answer"><p>{esc(a)}</p></div></details>'
+        for q, a in hub_faqs
+    )
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1587,6 +1755,23 @@ def careers_hub_page(careers_data: dict) -> str:
                 "dateModified": updated,
                 "inLanguage": "en-US",
                 "isPartOf": {"@id": f"{CANONICAL}/#website"},
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "name": "Open Remote Vacancies",
+                    "numberOfItems": len(roles),
+                    "itemListElement": item_list,
+                },
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in hub_faqs
+                ],
             },
             breadcrumb_json([("Home", "/"), ("Careers", path)]),
         ],
@@ -1598,7 +1783,6 @@ def careers_hub_page(careers_data: dict) -> str:
             canonical_path=path,
             page_type="website",
             json_ld=json_ld,
-            robots="noindex,follow",
         )
         + f"""
   <body class="content-page careers-page">
@@ -1608,8 +1792,8 @@ def careers_hub_page(careers_data: dict) -> str:
       <header class="guide-hero careers-hero"><div class="careers-wrap">
         <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), ("Careers", path)])}</nav>
         <p class="eyebrow">Careers</p>
-        <h1>Open vacancies</h1>
-        <p class="lede">Remote freelance, project, and part-time roles. Select a vacancy to view full requirements and send your CV.</p>
+        <h1>Open remote vacancies</h1>
+        <p class="lede">{len(roles)} remote freelance, project, and part-time roles across mobile engineering, web, design, growth, content, and QA—with transparent USD ranges and direct CV email.</p>
       </div></header>
 
       <section class="careers-section" aria-label="Vacancies and filters">
@@ -1656,6 +1840,12 @@ def careers_hub_page(careers_data: dict) -> str:
                 <button class="button button-secondary" type="button" data-copy-email="{esc(email)}">Copy email address</button>
               </div>
             </div>
+
+            <section class="careers-faq" aria-labelledby="careers-faq-title">
+              <p class="eyebrow">Hiring FAQ</p>
+              <h2 id="careers-faq-title">Common questions</h2>
+              <div class="faq-list">{hub_faq_html}</div>
+            </section>
           </div>
         </div>
       </section>
@@ -1679,11 +1869,12 @@ def career_role_page(role: dict, careers_data: dict) -> str:
     offer_items = [comp_line] + offer_items
     slug = role["slug"]
     path = f"/careers/{slug}.html"
-    title = f"{role['title']} | Careers"
-    level_prefix = f"{role['level']}, " if role.get("level") else ""
+    title = f"{role['title']} — Remote ({role['salary']}) | Careers"
+    level_prefix = f"{role['level']} level, " if role.get("level") else ""
     description = sentence_excerpt(
-        f"{role['title']} ({level_prefix}{role['salary']}, {role['badge']} · {role['format']}). {role['about']}",
-        176,
+        f"Remote {role['title']} ({level_prefix}{role['salary']}, {role['format']}, {role['location']}). "
+        f"{role['about']} Apply by email to {email}.",
+        165,
     )
     role_mailto = career_mailto(email, role["title"])
     requirements_html = "".join(f"<li>{esc(item)}</li>" for item in role["requirements"])
@@ -1699,6 +1890,49 @@ def career_role_page(role: dict, careers_data: dict) -> str:
     hero_chips.append(f'<span>{PIN_ICON}{esc(role["location"])} · {esc(role["format"])}</span>')
     hero_chips.append(f'<span class="vacancy-badge">{esc(role["badge"])}</span>')
 
+    facts_rows = [
+        ("Role", role["title"]),
+        ("Category", role["category"]),
+    ]
+    if role.get("level"):
+        facts_rows.append(("Seniority", role["level"]))
+    facts_rows.extend(
+        [
+            ("Compensation", role["salary"]),
+            ("Work format", "100% Remote · Asynchronous"),
+            ("Engagement", role["format"]),
+            ("Location", role["location"]),
+            ("Apply via email", email),
+        ]
+    )
+    facts_html = "".join(
+        f'<div><dt>{esc(label)}</dt><dd>'
+        + (f'<a href="{esc(role_mailto)}">{esc(val)}</a>' if label == "Apply via email" else esc(val))
+        + "</dd></div>"
+        for label, val in facts_rows
+    )
+
+    role_faqs = [
+        (
+            f"Is the {role['title']} role 100% remote?",
+            f"Yes. The {role['title']} position is 100% remote and asynchronous, open to candidates worldwide ({role['format']}).",
+        ),
+        (
+            f"What is the compensation range for {role['title']}?",
+            f"The listed compensation range is {role['salary']}"
+            + (" (scaled pro-rata for part-time or project engagements)." if role["salary"].endswith("per year") else "."),
+        ),
+        (
+            f"How do I apply for {role['title']}?",
+            f"Send your CV, portfolio or work links, and availability directly to {email} with the role title in the subject line.",
+        ),
+    ]
+    role_faq_html = "".join(
+        f'<details class="faq-item"><summary>{esc(q)}</summary>'
+        f'<div class="faq-answer"><p>{esc(a)}</p></div></details>'
+        for q, a in role_faqs
+    )
+
     other_roles = [candidate for candidate in roles if candidate["slug"] != slug]
     other_roles.sort(key=lambda candidate: (candidate["category"] != role["category"], candidate["title"]))
     related_cards = "".join(
@@ -1712,9 +1946,57 @@ def career_role_page(role: dict, careers_data: dict) -> str:
         for candidate in other_roles[:2]
     )
 
+    job_description_html = (
+        f"<p>{esc(role['about'])}</p>"
+        f"<h3>Requirements</h3><ul>{requirements_html}</ul>"
+        f"<h3>Nice to have</h3><ul>{nice_to_have_html}</ul>"
+        f"<h3>Responsibilities</h3><ul>{responsibilities_html}</ul>"
+        f"<h3>What we offer</h3><ul>{offer_html}</ul>"
+    )
+    job_posting = {
+        "@type": "JobPosting",
+        "title": role["title"],
+        "description": job_description_html,
+        "occupationalCategory": role["category"],
+        "identifier": {
+            "@type": "PropertyValue",
+            "name": "Philosophia",
+            "value": slug,
+        },
+        "datePosted": updated,
+        "validThrough": "2027-06-13T23:59:59Z",
+        "employmentType": job_employment_types(role["format"]),
+        "hiringOrganization": {
+            "@type": "Organization",
+            "name": "Philosophia",
+            "sameAs": f"{CANONICAL}/",
+            "logo": f"{CANONICAL}/assets/app-store/originals/app-icon.png",
+        },
+        "jobLocationType": "TELECOMMUTE",
+        "applicantLocationRequirements": [
+            {"@type": "Country", "name": country} for country in REMOTE_COUNTRIES
+        ],
+        "directApply": True,
+    }
+    base_salary = parse_job_salary(role["salary"])
+    if base_salary:
+        job_posting["baseSalary"] = base_salary
+
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
+            job_posting,
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in role_faqs
+                ],
+            },
             {
                 "@type": "WebPage",
                 "name": role["title"],
@@ -1728,6 +2010,7 @@ def career_role_page(role: dict, careers_data: dict) -> str:
         ],
     }
     crumbs = [("Home", "/index.html"), ("Careers", "/careers/index.html"), (role["shortTitle"], path)]
+    summary_level = f" ({role['level']} level)" if role.get("level") else ""
     return (
         head(
             title=title,
@@ -1735,7 +2018,6 @@ def career_role_page(role: dict, careers_data: dict) -> str:
             canonical_path=path,
             page_type="website",
             json_ld=json_ld,
-            robots="noindex,follow",
         )
         + f"""
   <body class="content-page career-detail-page">
@@ -1754,8 +2036,15 @@ def career_role_page(role: dict, careers_data: dict) -> str:
       </div></header>
       <div class="container guide-layout">
         <article class="prose">
+          <div class="answer-box"><p><strong>Summary:</strong> Remote {esc(role["title"])}{esc(summary_level)} · {esc(role["salary"])} · {esc(role["format"])} · {esc(role["location"])}. Send your CV directly to <a href="{esc(role_mailto)}">{esc(email)}</a>.</p></div>
+
           <h2 id="about">About the role</h2>
           <p>{esc(role["about"])}</p>
+
+          <section class="source-lens" id="key-facts" aria-labelledby="key-facts-title">
+            <div><p class="eyebrow">Key details</p><h2 id="key-facts-title">Role overview</h2></div>
+            <dl>{facts_html}</dl>
+          </section>
 
           <h2 id="requirements">Requirements</h2>
           <ul>{requirements_html}</ul>
@@ -1769,6 +2058,9 @@ def career_role_page(role: dict, careers_data: dict) -> str:
           <h2 id="offer">What we offer</h2>
           <ul>{offer_html}</ul>
 
+          <h2 id="faq">Role FAQ</h2>
+          <div class="faq-list">{role_faq_html}</div>
+
           <h2 id="apply">How to apply</h2>
           <p>Send your CV by email to <a href="{esc(role_mailto)}">{esc(email)}</a>. Including these details helps us review faster:</p>
           <ul>{checklist_html}</ul>
@@ -1781,7 +2073,7 @@ def career_role_page(role: dict, careers_data: dict) -> str:
             </div>
           </div>
         </article>
-        <aside class="guide-sidebar" aria-label="On this page"><nav class="toc"><strong>On this page</strong><a href="#about">About the role</a><a href="#requirements">Requirements</a><a href="#nice-to-have">Nice to have</a><a href="#responsibilities">Responsibilities</a><a href="#offer">What we offer</a><a href="#apply">How to apply</a></nav></aside>
+        <aside class="guide-sidebar" aria-label="On this page"><nav class="toc"><strong>On this page</strong><a href="#about">About the role</a><a href="#key-facts">Role overview</a><a href="#requirements">Requirements</a><a href="#nice-to-have">Nice to have</a><a href="#responsibilities">Responsibilities</a><a href="#offer">What we offer</a><a href="#faq">Role FAQ</a><a href="#apply">How to apply</a></nav></aside>
       </div>
       <section class="related-section" aria-labelledby="other-roles-title"><div class="container">
         <p class="eyebrow">More vacancies</p>
@@ -1806,6 +2098,7 @@ def generate(
 ) -> tuple[int, int, int, int]:
     queue = rank_queue(rows)
     questions = read_questions()
+    questions_aeo = read_questions_aeo()
     careers_data = read_careers()
     manifest = load_or_create_manifest(queue, requested_date)
     identifiers, publication_dates = published_ids(manifest, requested_date)
@@ -2101,9 +2394,11 @@ def generate(
     )
 
     for page in questions:
-        (SITE / "questions" / f"{page['slug']}.html").write_text(question_page(page, questions), encoding="utf-8")
+        (SITE / "questions" / f"{page['slug']}.html").write_text(
+            question_page(page, questions, questions_aeo), encoding="utf-8"
+        )
     (SITE / "questions" / "index.html").write_text(
-        questions_hub_page(questions),
+        questions_hub_page(questions, questions_aeo),
         encoding="utf-8",
     )
 
@@ -2146,8 +2441,8 @@ def write_sitemap(today: date) -> int:
         match = canonical_pattern.search(text)
         if match:
             # A page that changed after the release date gives its own date.
-            modified = modified_pattern.search(text)
-            urls.append((match.group(1), max(today.isoformat(), modified.group(1) if modified else "")))
+            modified_dates = modified_pattern.findall(text)
+            urls.append((match.group(1), max([today.isoformat(), *modified_dates])))
     entries = "\n".join(
         f"  <url><loc>{esc(url)}</loc><lastmod>{lastmod}</lastmod></url>" for url, lastmod in urls
     )
@@ -2182,7 +2477,7 @@ def main() -> int:
     sitemap_count = write_sitemap(requested_date)
     print(
         f"Generated {quote_count} sourced quotes (in hubs/library), {hub_count} editorial hubs, {question_count} question pages, "
-        f"{career_count} career pages (+ index, noindex), 6 collection indexes, and a {sitemap_count}-URL sitemap."
+        f"{career_count} career pages (+ index), 6 collection indexes, and a {sitemap_count}-URL sitemap."
     )
     return 0
 

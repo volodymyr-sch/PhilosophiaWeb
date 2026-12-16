@@ -844,6 +844,7 @@ a.detail-chip:hover {
 .prose > h1,
 .related-section .container > h2,
 .faq-page-section h2,
+.hub-faq h2,
 .hub-intro h2 {
   display: flex;
   align-items: center;
@@ -859,6 +860,7 @@ a.detail-chip:hover {
 .prose > h1::after,
 .related-section .container > h2::after,
 .faq-page-section h2::after,
+.hub-faq h2::after,
 .hub-intro h2::after {
   flex: 1 0 2rem;
   height: 1px;
@@ -870,6 +872,7 @@ a.detail-chip:hover {
 .prose > h1,
 .related-section .container > h2,
 .faq-page-section h2,
+.hub-faq h2,
 .hub-intro h2 {
   margin-top: 0;
 }
@@ -980,6 +983,23 @@ code {
 
 .source-lens {
   margin: 2.6rem 0;
+}
+
+.answer-box + .source-lens {
+  margin-top: 1.4rem;
+}
+
+.source-lens .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.source-lens a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.source-lens a:hover {
+  text-decoration: underline;
 }
 
 .source-lens h2 {
@@ -1322,6 +1342,37 @@ code {
 
 .faq-answer p {
   margin-bottom: 0.8rem;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.faq-answer a:hover {
+  text-decoration: underline;
+}
+
+.prose .faq-list {
+  margin: 1rem 0 2rem;
+}
+
+.prose .faq-item summary,
+.hub-faq .faq-item summary {
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.hub-faq {
+  padding: 1.6rem 0 2rem;
+}
+
+.hub-faq .eyebrow {
+  margin-bottom: 0.45rem;
 }
 
 /* ---------- The app box at the end of a page ---------- */
@@ -1710,6 +1761,14 @@ code {
 
 .careers-open-box {
   margin-top: 2rem;
+}
+
+.careers-faq {
+  margin-top: 2.6rem;
+}
+
+.careers-faq h2 {
+  margin-bottom: 1rem;
 }
 
 .career-actions {

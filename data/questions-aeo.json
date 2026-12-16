@@ -1,0 +1,475 @@
+{
+  "updated": "2026-12-16",
+  "hub": {
+    "overviewTitle": "Collection overview",
+    "keyFacts": [
+      {
+        "term": "Questions covered",
+        "value": "28 classic philosophical questions and 9 sourced quote answer pages."
+      },
+      {
+        "term": "Branches covered",
+        "value": "5 branches: meaning, ethics, knowledge, free will and mind, and reality and society."
+      },
+      {
+        "term": "Featured thinkers",
+        "value": "19 philosophers, including [Socrates](../philosophers/socrates.html), [Marcus Aurelius](../philosophers/marcus-aurelius.html), [Seneca](../philosophers/seneca-the-younger.html), [Plato](../philosophers/plato.html), [Aristotle](../philosophers/aristotle.html), [Kant](../philosophers/immanuel-kant.html), and [Nietzsche](../philosophers/friedrich-nietzsche.html)."
+      },
+      {
+        "term": "Quote standard",
+        "value": "Audited English quotes paired with named source works, book numbers, or section references."
+      },
+      {
+        "term": "Best for",
+        "value": "Students, beginners, and readers who want direct primary-source quotes instead of unsourced slogans."
+      },
+      {
+        "term": "Companion app",
+        "value": "Philosophia on iOS and Android: 4,931 English quotes, 36 philosophers, 26 schools, 78% with exact works, and 21 app languages."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What makes a question philosophical instead of scientific?",
+        "a": "A scientific question can be settled by measurement or experiment. A philosophical question examines values, meaning, duty, knowledge, or reality, where reason and reflection must weigh competing arguments."
+      },
+      {
+        "q": "How does Philosophia verify the quotes on these question pages?",
+        "a": "Every quote on these pages comes from an audited catalog record with its author and source work listed. Each page also reminds readers to check a complete edition before academic citation."
+      },
+      {
+        "q": "How can I check if a famous philosophy quote is misattributed?",
+        "a": "Look for an exact book, chapter, letter, or section number in a primary work. If a quote has no source reference, verify it against the author's texts or our quote-check pages before sharing it."
+      },
+      {
+        "q": "How can I read sourced philosophy quotes daily?",
+        "a": "Download Philosophia on iOS or Android to browse 4,931 English quotes from 36 philosophers across 26 schools. You can set daily quote notifications, add Home or Lock Screen widgets, or play the daily Real or Fake quote game."
+      }
+    ]
+  },
+  "pages": {
+    "did-marcus-aurelius-say-everything-we-hear-is-an-opinion": {
+      "overviewTitle": "Quote check overview",
+      "keyFacts": [
+        {
+          "term": "Verdict",
+          "value": "No. Marcus Aurelius did not write this quote, and its real author is unknown."
+        },
+        {
+          "term": "Verified quotes",
+          "value": "4 sourced lines from [Marcus Aurelius](../philosophers/marcus-aurelius.html) on judgment and opinion."
+        },
+        {
+          "term": "Primary work",
+          "value": "[Meditations](../works/meditations.html) (Books 4.3, 4.7, 6.52, and 8.47; plus Book 2.15 in text)."
+        },
+        {
+          "term": "Core difference",
+          "value": "The viral quote doubts what others say; Marcus focuses on changing your own judgment."
+        },
+        {
+          "term": "Check method",
+          "value": "Look for an exact book and section number in the Meditations before sharing a quote."
+        },
+        {
+          "term": "Companion app",
+          "value": "Test real and misattributed quotes in Philosophia's daily Real or Fake game on iOS and Android."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Did Marcus Aurelius say \"Everything we hear is an opinion, not a fact\"?",
+          "a": "No. This sentence does not appear in the Meditations or in any surviving writing by Marcus Aurelius. Its original author remains unknown."
+        },
+        {
+          "q": "What did Marcus Aurelius actually write about opinion?",
+          "a": "In the Meditations, he wrote \"The universe is transformation: life is opinion\" (Book 4.3) and \"You always own the option of having no opinion\" (Book 6.52). He treated opinion as your own judgment of events."
+        },
+        {
+          "q": "Why is this quote often credited to Marcus Aurelius?",
+          "a": "Marcus Aurelius wrote often about opinion and judgment in Books 2, 4, 6, and 8 of the Meditations. Modern readers likely merged his Stoic theme with a newer paraphrase about perspective."
+        },
+        {
+          "q": "How can I verify whether a Marcus Aurelius quote is real?",
+          "a": "Check whether the quote cites a book and section number, such as Meditations 4.3 or 8.47. You can also test real and misattributed lines in Philosophia's daily Real or Fake game."
+        }
+      ]
+    },
+    "nietzsche-quotes-about-life": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "Philosopher",
+          "value": "[Friedrich Nietzsche](../philosophers/friedrich-nietzsche.html) (related school: [Existentialism](../schools/existentialism.html))."
+        },
+        {
+          "term": "Quotes included",
+          "value": "11 audited quotes about purpose, risk, art, time, and mortality."
+        },
+        {
+          "term": "Primary works",
+          "value": "Twilight of the Idols, The Gay Science, Beyond Good and Evil, Untimely Meditations, The Birth of Tragedy, Human, All Too Human, The Wanderer and His Shadow, and The Antichrist."
+        },
+        {
+          "term": "Core answer",
+          "value": "A person with a reason to live can endure hardship, embrace risk, value art, and walk an individual path."
+        },
+        {
+          "term": "Reading tip",
+          "value": "Read the full numbered section in the source book because the next sentence often shifts the point."
+        },
+        {
+          "term": "Companion app",
+          "value": "Read Nietzsche daily in Philosophia on iOS and Android (4,931 English quotes, 78% with exact works)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What is Friedrich Nietzsche's most famous quote about life?",
+          "a": "His best-known line is \"He who has a why to live can bear almost any how\" from Twilight of the Idols, Maxims and Arrows, § 12. It argues that personal purpose sustains a person through difficulty."
+        },
+        {
+          "q": "Where did Nietzsche write \"Without music, life would be a mistake\"?",
+          "a": "That line appears in Twilight of the Idols, Maxims and Arrows, § 33. Nietzsche treated music and art as central to affirming life, as he also argued in The Birth of Tragedy."
+        },
+        {
+          "q": "What did Nietzsche mean by \"live dangerously\"?",
+          "a": "In The Gay Science, § 283, Nietzsche linked a rich and fruitful life to courage, risk, and personal responsibility rather than comfort or safety."
+        },
+        {
+          "q": "Why should I read the full section behind a Nietzsche quote?",
+          "a": "Nietzsche wrote in short numbered sections where later sentences often add irony or qualify the opening claim. Checking the named book and section gives the full context."
+        }
+      ]
+    },
+    "stoic-quotes-about-anxiety": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "School",
+          "value": "[Stoicism](../schools/stoicism.html)"
+        },
+        {
+          "term": "Quotes included",
+          "value": "9 audited quotes (3 each from Seneca, Epictetus, and Marcus Aurelius)."
+        },
+        {
+          "term": "Primary works",
+          "value": "[Letters from a Stoic](../works/letters-from-a-stoic.html), On Benefits, [Enchiridion](../works/enchiridion.html), Discourses, and [Meditations](../works/meditations.html)."
+        },
+        {
+          "term": "Core answer",
+          "value": "Worry comes from our judgment of events and imagined futures; act only on what is in your power."
+        },
+        {
+          "term": "Important note",
+          "value": "These Stoic passages support personal reflection and are not medical advice or therapy."
+        },
+        {
+          "term": "Companion app",
+          "value": "Get daily Stoic notifications and Home or Lock Screen widgets in Philosophia on iOS and Android."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What did the Stoics say causes anxiety and worry?",
+          "a": "Seneca, Epictetus, and Marcus Aurelius traced worry to our judgment of events rather than the events themselves. They noted that anxious minds often suffer over imagined future troubles."
+        },
+        {
+          "q": "Which Seneca quote is most cited about worry?",
+          "a": "Seneca wrote \"We suffer more often in imagination than in reality\" in Letters from a Stoic, Letter 13. In Letter 98, he added that a mind anxious about future events is miserable."
+        },
+        {
+          "q": "How did Epictetus suggest handling things outside your control?",
+          "a": "In Discourses, Book 4, Chapter 4, Epictetus advised ceasing to worry about things beyond the power of your will. Separating your choices from external events reduces wasted distress."
+        },
+        {
+          "q": "Are Stoic quotes a substitute for medical care for anxiety?",
+          "a": "No. Stoic passages are tools for philosophical reflection, not medical advice. If anxiety interferes with daily life, speak with a qualified doctor or therapist."
+        }
+      ]
+    },
+    "stoic-quotes-about-life": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "School",
+          "value": "[Stoicism](../schools/stoicism.html)"
+        },
+        {
+          "term": "Quotes included",
+          "value": "15 audited quotes (8 from Seneca, 5 from Marcus Aurelius, and 2 from Epictetus)."
+        },
+        {
+          "term": "Primary works",
+          "value": "On the Shortness of Life, [Letters from a Stoic](../works/letters-from-a-stoic.html), [Meditations](../works/meditations.html), Discourses, and [Enchiridion](../works/enchiridion.html)."
+        },
+        {
+          "term": "Core answer",
+          "value": "Life is long enough if you use it well, live in the present moment, and measure quality over length."
+        },
+        {
+          "term": "Daily practice",
+          "value": "Pick one line each morning and test your actions against it in the evening."
+        },
+        {
+          "term": "Companion app",
+          "value": "Choose Stoic thinkers for daily notifications and Home or Lock Screen widgets in Philosophia."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What does Stoicism say makes a good life?",
+          "a": "Stoicism measures a good life by character and steady right action rather than length or wealth. Marcus Aurelius wrote that very little is needed to make a happy life (Meditations, Book 7.67)."
+        },
+        {
+          "q": "Where did Seneca write that we waste most of our life?",
+          "a": "In On the Shortness of Life, Chapter 1, Seneca wrote: \"It is not that we have a short time to live, but that we waste a lot of it.\" He explored the same theme in Letters from a Stoic."
+        },
+        {
+          "q": "What did Epictetus call the chief task in life?",
+          "a": "In Discourses, Book 2, Chapter 5, Epictetus named one chief task in life: separate external events beyond your control from internal choices under your control."
+        },
+        {
+          "q": "How can I turn Stoic quotes about life into a daily habit?",
+          "a": "Read one sourced line in the morning and turn it into an evening review question. Philosophia delivers a daily Stoic quote by notification or widget with its source work attached."
+        }
+      ]
+    },
+    "what-did-aristotle-say-about-friendship": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "Philosopher",
+          "value": "[Aristotle](../philosophers/aristotle.html) ([Aristotelianism](../schools/aristotelianism.html))."
+        },
+        {
+          "term": "Quotes included",
+          "value": "11 audited quotes covering virtue, time, limits, misfortune, and civic friendship."
+        },
+        {
+          "term": "Primary works",
+          "value": "[Nicomachean Ethics](../works/nicomachean-ethics.html) (Books 8 and 9, 8 quotes), Eudemian Ethics, Politics, and Diogenes Laertius, Book 5."
+        },
+        {
+          "term": "Core answer",
+          "value": "Complete friendship links good people who wish each other well for the friend's own sake."
+        },
+        {
+          "term": "Self-test",
+          "value": "Ask whether you wish a friend well for their sake or for personal gain (Nicomachean Ethics 9.8)."
+        },
+        {
+          "term": "Companion app",
+          "value": "Browse Aristotle quotes with book and chapter citations in Philosophia on iOS and Android."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Where did Aristotle write most about friendship?",
+          "a": "Aristotle devoted Books 8 and 9 of the Nicomachean Ethics to friendship. He also discussed friendship in the Eudemian Ethics and in Politics as a foundation for civic stability."
+        },
+        {
+          "q": "What did Aristotle call the best kind of friendship?",
+          "a": "In Nicomachean Ethics, Book 8, Chapter 3, Aristotle described perfect friendship as a bond between people who are good and alike in virtue. Each wishes the other well for the friend's own sake."
+        },
+        {
+          "q": "Did Aristotle say \"Friendship is a single soul dwelling in two bodies\"?",
+          "a": "That famous saying is attributed to Aristotle by the biographer Diogenes Laertius in Lives of Eminent Philosophers, Book 5. It echoes Aristotle's idea in Nicomachean Ethics, Book 9, Chapter 9 that a friend is a second self."
+        },
+        {
+          "q": "Why did Aristotle say \"A friend to all is a friend to none\"?",
+          "a": "In Nicomachean Ethics, Book 9, Chapter 10, Aristotle noted that deep friendship takes time, shared life, and real care. A person cannot keep that level of closeness with everyone at once."
+        }
+      ]
+    },
+    "what-did-marcus-aurelius-say-about-death": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "Philosopher",
+          "value": "[Marcus Aurelius](../philosophers/marcus-aurelius.html) ([Stoicism](../schools/stoicism.html))."
+        },
+        {
+          "term": "Quotes included",
+          "value": "9 audited quotes on mortality, urgency, and character."
+        },
+        {
+          "term": "Primary work",
+          "value": "[Meditations](../works/meditations.html) (Books 2.5, 4.17, 6.2, 6.30, 7.56, 7.69, 9.3, 9.21, and 10.15)."
+        },
+        {
+          "term": "Core answer",
+          "value": "Death is a natural change, not an enemy; remembering mortality pushes you to act well today."
+        },
+        {
+          "term": "Context",
+          "value": "Private notes written by a Roman emperor to remind himself how to live with urgency and calm."
+        },
+        {
+          "term": "Companion app",
+          "value": "Save Meditations quotes to a collection or add a daily widget in Philosophia on iOS and Android."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How did Marcus Aurelius view death in the Meditations?",
+          "a": "Marcus Aurelius described death as an act of nature, just like childhood, youth, and old age. In Meditations, Book 9.3, he told himself not to despise death because nature wills it like everything else."
+        },
+        {
+          "q": "Why did Marcus Aurelius write about death so often?",
+          "a": "He used the reminder of mortality to avoid procrastination and pettiness. In Meditations, Book 4.17, he reminded himself not to act as if he would live ten thousand years, but to be good while he can."
+        },
+        {
+          "q": "What did Marcus Aurelius mean by \"Think of yourself as dead\"?",
+          "a": "In Meditations, Book 7.56, he treated his past life as already complete so that every remaining day felt like a bonus to live properly and honestly."
+        },
+        {
+          "q": "Did Marcus Aurelius write the Meditations as a public book on death?",
+          "a": "No. The Meditations were private notes written for himself, not for publication. Reading one quote as a personal prompt matches how he originally used these reminders."
+        }
+      ]
+    },
+    "what-did-marcus-aurelius-say-about-love": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "Philosopher",
+          "value": "[Marcus Aurelius](../philosophers/marcus-aurelius.html) ([Stoicism](../schools/stoicism.html))."
+        },
+        {
+          "term": "Quotes included",
+          "value": "8 audited quotes on care for others, patience, craft, and honest friendship."
+        },
+        {
+          "term": "Primary work",
+          "value": "[Meditations](../works/meditations.html) (Books 4.31, 4.36, 5.6, 7.22, 8.59, 11.15, 11.18, and 12.4)."
+        },
+        {
+          "term": "Core answer",
+          "value": "Love is active care for other people, including patience toward those who do wrong, without expecting reward."
+        },
+        {
+          "term": "Practical use",
+          "value": "Helpful for daily patience with family, colleagues, and difficult people."
+        },
+        {
+          "term": "Companion app",
+          "value": "Read Marcus Aurelius quotes with book and section references in Philosophia on iOS and Android."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What is Marcus Aurelius's best-known quote about love?",
+          "a": "In Meditations, Book 7.22, he wrote \"It is peculiar to man to love even those who do wrong.\" He linked this patience to remembering that we also make mistakes (Book 11.18)."
+        },
+        {
+          "q": "Did Marcus Aurelius write about romantic love?",
+          "a": "In the Meditations, Marcus Aurelius wrote mainly about civic care, patience, friendship, and love for one's craft rather than romance. He treated love as steady, helpful action toward other people."
+        },
+        {
+          "q": "What did Marcus Aurelius say about doing good for others?",
+          "a": "In Meditations, Book 5.6, he wrote that we should do good as naturally as a vine bears grapes, without waiting for praise or return."
+        },
+        {
+          "q": "How does Marcus Aurelius connect love and friendship?",
+          "a": "He taught that people exist for one another (Book 8.59) and warned that false friendship is shameful (Book 11.15). Honesty and mutual care sit at the center of his view."
+        }
+      ]
+    },
+    "what-does-stoicism-say-about-death": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "School",
+          "value": "[Stoicism](../schools/stoicism.html)"
+        },
+        {
+          "term": "Quotes included",
+          "value": "11 audited quotes (8 from [Seneca](../philosophers/seneca-the-younger.html) and 3 from [Epictetus](../philosophers/epictetus.html))."
+        },
+        {
+          "term": "Primary works",
+          "value": "[Letters from a Stoic](../works/letters-from-a-stoic.html), On the Shortness of Life, Discourses, and [Enchiridion](../works/enchiridion.html)."
+        },
+        {
+          "term": "Core answer",
+          "value": "Death is natural and already under way; overcoming the fear of death frees you to live well."
+        },
+        {
+          "term": "Related thinker",
+          "value": "See 9 more passages in [what Marcus Aurelius said about death](what-did-marcus-aurelius-say-about-death.html)."
+        },
+        {
+          "term": "Companion app",
+          "value": "Receive one sourced Stoic quote each day in Philosophia on iOS and Android."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Stoicism view death as an evil?",
+          "a": "No. Stoicism treats death as a natural part of being alive. Epictetus wrote in Discourses, Book 2, Chapter 1 that we should dread the fear of death, not death itself."
+        },
+        {
+          "q": "Why did Stoics think about death every day?",
+          "a": "In Enchiridion, Chapter 21, Epictetus advised keeping death daily before your eyes so it loses its power to shock you. Seneca added that learning to die well and learning to live well are the same task."
+        },
+        {
+          "q": "What did Seneca say about losing a friend or loved one?",
+          "a": "Seneca paired acceptance of mortality in Letter 99 with gratitude in the present. In Letter 63, he urged readers to enjoy their friends while they can."
+        },
+        {
+          "q": "Where did Seneca write that part of death has already passed?",
+          "a": "In Letters from a Stoic, Letter 1, Seneca wrote that we are mistaken to place death only in the future. The years behind us already belong to death."
+        }
+      ]
+    },
+    "what-does-stoicism-say-about-love": {
+      "overviewTitle": "Answer overview",
+      "keyFacts": [
+        {
+          "term": "School",
+          "value": "[Stoicism](../schools/stoicism.html)"
+        },
+        {
+          "term": "Quotes included",
+          "value": "8 audited quotes (5 from [Seneca](../philosophers/seneca-the-younger.html), 2 from [Marcus Aurelius](../philosophers/marcus-aurelius.html), and 1 from [Epictetus](../philosophers/epictetus.html))."
+        },
+        {
+          "term": "Primary works",
+          "value": "[Letters from a Stoic](../works/letters-from-a-stoic.html), On Anger, [Meditations](../works/meditations.html), and Discourses."
+        },
+        {
+          "term": "Core answer",
+          "value": "Stoicism affirms active love and mutual care, paired with gratitude rather than a sense of ownership."
+        },
+        {
+          "term": "Common myth",
+          "value": "Stoics are not cold; they care deeply while accepting that human time together is temporary."
+        },
+        {
+          "term": "Companion app",
+          "value": "Search Stoic quotes by topic and save collections in Philosophia on iOS and Android."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Stoicism tell people to avoid love or emotion?",
+          "a": "No. Stoics taught that humans are born to help and care for one another. Seneca wrote in Letters from a Stoic, Letter 9: \"If you wished to be loved, love.\""
+        },
+        {
+          "q": "What did Epictetus mean by \"What you love is nothing of your own\"?",
+          "a": "In Discourses, Book 3, Chapter 24, Epictetus reminded readers that the people we love are not our property and will not stay forever. Recognizing that truth encourages gratitude instead of clinging."
+        },
+        {
+          "q": "What did Seneca say about self-centered living?",
+          "a": "In Letters from a Stoic, Letter 48, Seneca wrote that a self-centered life cannot be happy. Turning everything to your own purposes blocks true joy."
+        },
+        {
+          "q": "How does Stoic love compare with Aristotle's view of friendship?",
+          "a": "Both traditions treat real care as active and unselfish. Aristotle focused on shared virtue between close friends in the Nicomachean Ethics, while Stoics extended goodwill even to difficult people."
+        }
+      ]
+    }
+  }
+}
