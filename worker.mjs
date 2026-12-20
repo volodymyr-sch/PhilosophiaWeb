@@ -56,6 +56,13 @@ export default {
       return new Response('Not Found', { status: 404 });
     }
 
+    // Serve real .html pages through the Worker so Workers Telemetry logs them.
+    if (pathname.endsWith('.html')) {
+      const res = await env.ASSETS.fetch(request);
+      if (res.status !== 404) return res;
+      return new Response('Not Found', { status: 404 });
+    }
+
     const lastSegment = pathname.slice(pathname.lastIndexOf('/') + 1);
     if (!lastSegment.includes('.')) {
       const htmlUrl = new URL(url);
