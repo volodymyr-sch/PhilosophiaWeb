@@ -1,6 +1,13 @@
 (() => {
   "use strict";
 
+  // Local file previews need an explicit file for each directory link.
+  if (window.location.protocol === "file:") {
+    document.querySelectorAll('a[href$="/"]').forEach((link) => {
+      if (link.protocol === "file:") link.href += "index.html";
+    });
+  }
+
   const selfScript = document.currentScript;
   const analyticsId = "G-JCXBSEW87K";
   const analyticsConsentKey = "philosophia-analytics-consent";

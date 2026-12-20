@@ -716,12 +716,12 @@ def nav(current: str, location: str) -> str:
     return f"""
     <header class="site-header">
       <div class="container nav-wrap">
-        <a class="brand" href="../index.html" aria-label="Philosophia home"><img src="../assets/images/app-icon-128.webp" width="38" height="38" alt=""><span>Philosophia</span></a>
+        <a class="brand" href="../" aria-label="Philosophia home"><img src="../assets/images/app-icon-128.webp" width="38" height="38" alt=""><span>Philosophia</span></a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation"><span></span></button>
         <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
-          <a href="../quotes/index.html"{quote_current}>Quotes</a>
-          <a href="../questions/index.html"{question_current}>Questions</a>
-          <a href="../guides/index.html"{guide_current}>Guides</a>
+          <a href="../quotes/"{quote_current}>Quotes</a>
+          <a href="../questions/"{question_current}>Questions</a>
+          <a href="../guides/"{guide_current}>Guides</a>
           <a href="../faq.html"{faq_current}>FAQ</a>
           <span class="nav-store-actions" aria-label="Download Philosophia">
             <a class="button button-small" href="{APP_STORE}" data-location="{esc(location)}-header-app-store" rel="noopener">App Store</a>
@@ -736,10 +736,10 @@ def footer(location: str) -> str:
     return f"""
     <footer class="site-footer">
       <div class="container footer-grid">
-        <div class="footer-brand"><a class="brand" href="../index.html"><img src="../assets/images/app-icon-128.webp" width="38" height="38" alt=""><span>Philosophia</span></a><p>Daily wisdom from history’s greatest minds.</p></div>
+        <div class="footer-brand"><a class="brand" href="../"><img src="../assets/images/app-icon-128.webp" width="38" height="38" alt=""><span>Philosophia</span></a><p>Daily wisdom from history’s greatest minds.</p></div>
         <div class="footer-col"><h2>Download</h2><a href="{APP_STORE}" data-location="{esc(location)}-footer-app-store" rel="noopener">App Store</a><a href="{PLAY_STORE}" data-location="{esc(location)}-footer-google-play" rel="noopener">Google Play</a></div>
-        <div class="footer-col"><h2>Explore</h2><a href="../quotes/index.html">Quote library</a><a href="../philosophers/index.html">Philosophers</a><a href="../works/index.html">Works</a><a href="../schools/index.html">Schools</a><a href="../topics/index.html">Topics</a><a href="../guides/index.html">Guides</a><a href="../questions/index.html">Questions</a><a href="../faq.html">FAQ</a></div>
-        <div class="footer-col"><h2>Support</h2><a href="../support.html">App support</a><a href="../careers/index.html">Careers</a><a href="../privacy-policy.html">Privacy policy</a><a href="../app-privacy.html">App privacy policy</a><a href="mailto:philosophia.application@gmail.com">Contact</a></div>
+        <div class="footer-col"><h2>Explore</h2><a href="../quotes/">Quote library</a><a href="../philosophers/">Philosophers</a><a href="../works/">Works</a><a href="../schools/">Schools</a><a href="../topics/">Topics</a><a href="../guides/">Guides</a><a href="../questions/">Questions</a><a href="../faq.html">FAQ</a></div>
+        <div class="footer-col"><h2>Support</h2><a href="../support.html">App support</a><a href="../careers/">Careers</a><a href="../privacy-policy.html">Privacy policy</a><a href="../app-privacy.html">App privacy policy</a><a href="mailto:philosophia.application@gmail.com">Contact</a></div>
       </div>
       <div class="container footer-bottom"><span>© <span data-current-year>2026</span> VlSch.</span><span>Read the line. Follow the source.</span></div>
     </footer>"""
@@ -996,7 +996,7 @@ def quote_page(
     <main id="quote-content">
       <header class="quote-hero">
         <div class="narrow">
-          <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), ("Quotes", "/quotes/index.html"), (row["author"], path)])}</nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/"), ("Quotes", "/quotes/"), (row["author"], path)])}</nav>
           <p class="eyebrow">{esc(topic["name"])}</p>
           <blockquote>“{esc(row["text"])}”</blockquote>
           <p class="quote-attribution">{portrait(row["author"], loading="eager")}<a href="../philosophers/{author_slug}.html">{esc(row["author"])}</a><span>{esc(row["source"])}</span></p>
@@ -1102,7 +1102,7 @@ def collection_page(
     {nav("questions" if section == "questions" else "quotes", f"{section}-index")}
     <main id="library-content">
       <header class="guide-hero hub-hero"><div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), (heading, path)])}</nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/"), (heading, path)])}</nav>
         <p class="eyebrow">{esc(eyebrow)}</p>
         <h1>{esc(heading)}</h1>
         <p class="lede">{esc(lede)}</p>
@@ -1170,7 +1170,7 @@ def hub_page(
     {nav("quotes", f"{section}-{slug}")}
     <main id="hub-content">
       <header class="guide-hero hub-hero"><div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), (section.title(), f"/{section}/index.html"), (heading, path)])}</nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/"), (section.title(), f"/{section}/"), (heading, path)])}</nav>
         {portrait_html}
         <p class="eyebrow">{esc(eyebrow)}</p>
         <h1>{esc(heading)}</h1>
@@ -1390,7 +1390,7 @@ def question_page(page: dict, questions: list[dict], questions_aeo: dict) -> str
             breadcrumb_json([("Home", "/"), ("Questions", "/questions/"), (page["label"], path)]),
         ],
     }
-    crumbs = [("Home", "/index.html"), ("Questions", "/questions/index.html"), (page["label"], path)]
+    crumbs = [("Home", "/"), ("Questions", "/questions/"), (page["label"], path)]
     updated = date.fromisoformat(modified_date).strftime("%B %-d, %Y")
     return (
         head(
@@ -1477,7 +1477,7 @@ def questions_hub_page(questions: list[dict], questions_aeo: dict) -> str:
             prose_parts.append(
                 '<div class="guide-callout"><p>New to these traditions? Follow our '
                 '<a href="../guides/how-to-start-learning-philosophy.html">beginner philosophy guide</a>, '
-                'browse the <a href="../schools/index.html">schools of philosophy</a>, or read one '
+                'browse the <a href="../schools/">schools of philosophy</a>, or read one '
                 'sourced quote each morning in Philosophia.</p></div>'
             )
 
@@ -1533,7 +1533,7 @@ def questions_hub_page(questions: list[dict], questions_aeo: dict) -> str:
     {nav("questions", "questions-index")}
     <main id="questions-content">
       <header class="guide-hero hub-hero"><div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), ("Questions", path)])}</nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/"), ("Questions", path)])}</nav>
         <p class="eyebrow">Philosophical questions</p>
         <h1>{num} philosophical questions to think about</h1>
         <p class="lede">Big questions on meaning, ethics, truth, free will, and society—each paired with one audited quote and the exact work it comes from.</p>
@@ -1790,7 +1790,7 @@ def careers_hub_page(careers_data: dict) -> str:
     {nav("", "careers-index")}
     <main id="careers-content">
       <header class="guide-hero careers-hero"><div class="careers-wrap">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/index.html"), ("Careers", path)])}</nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumb_html([("Home", "/"), ("Careers", path)])}</nav>
         <p class="eyebrow">Careers</p>
         <h1>Open remote vacancies</h1>
         <p class="lede">{len(roles)} remote freelance, project, and part-time roles across mobile engineering, web, design, growth, content, and QA—with transparent USD ranges and direct CV email.</p>
@@ -2009,7 +2009,7 @@ def career_role_page(role: dict, careers_data: dict) -> str:
             breadcrumb_json([("Home", "/"), ("Careers", "/careers/"), (role["shortTitle"], path)]),
         ],
     }
-    crumbs = [("Home", "/index.html"), ("Careers", "/careers/index.html"), (role["shortTitle"], path)]
+    crumbs = [("Home", "/"), ("Careers", "/careers/"), (role["shortTitle"], path)]
     summary_level = f" ({role['level']} level)" if role.get("level") else ""
     return (
         head(
@@ -2031,7 +2031,7 @@ def career_role_page(role: dict, careers_data: dict) -> str:
         <div class="guide-meta career-meta-chips">{"".join(hero_chips)}</div>
         <div class="career-actions">
           <a class="button" href="#apply">Apply for this role</a>
-          <a class="button button-secondary" href="index.html">All open vacancies</a>
+          <a class="button button-secondary" href="./">All open vacancies</a>
         </div>
       </div></header>
       <div class="container guide-layout">
@@ -2079,7 +2079,7 @@ def career_role_page(role: dict, careers_data: dict) -> str:
         <p class="eyebrow">More vacancies</p>
         <h2 id="other-roles-title">Other open vacancies</h2>
         <div class="vacancy-grid">{related_cards}</div>
-        <p class="career-back-link"><a class="text-link" href="index.html">← Browse all {len(roles)} open vacancies</a></p>
+        <p class="career-back-link"><a class="text-link" href="./">← Browse all {len(roles)} open vacancies</a></p>
       </div></section>
     </main>
     {footer(f"career-{slug}")}
@@ -2155,7 +2155,7 @@ def generate(
             for block in safe_editorial_paragraphs(profile["biography"])
         )
         links = [
-            '<a class="detail-chip" href="../quotes/index.html">Quote library</a>',
+            '<a class="detail-chip" href="../quotes/">Quote library</a>',
         ]
         if school:
             links.append(
